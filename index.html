@@ -1,1047 +1,303 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حكايتنا ❤️</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-html{scroll-behavior:smooth}
-
-body{
-font-family:Cairo,Arial,sans-serif;
-background:
-radial-gradient(circle at 20% 10%,#58152f55,transparent 30%),
-radial-gradient(circle at 80% 80%,#8b174855,transparent 30%),
-linear-gradient(135deg,#08030a,#210817,#090309);
-color:#fff;
-overflow-x:hidden;
-}
-
-/* شاشة البداية */
-
-#intro{
-position:fixed;
-inset:0;
-z-index:99999;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:20px;
-background:#09030a;
-transition:1s;
-}
-
-#intro.hide{
-opacity:0;
-visibility:hidden;
-}
-
-.intro-box{
-width:100%;
-max-width:500px;
-padding:45px 25px;
-border-radius:30px;
-background:#ffffff0c;
-border:1px solid #ffffff18;
-backdrop-filter:blur(20px);
-box-shadow:0 20px 80px #000;
-}
-
-.big-heart{
-font-size:85px;
-animation:pulse 1.3s infinite;
-}
-
-.intro-box h1{
-font-size:42px;
-margin:15px 0;
-}
-
-.intro-box p{
-color:#eecbd9;
-line-height:2;
-}
-
-button{
-font-family:inherit;
-cursor:pointer;
-border:0;
-color:#fff;
-}
-
-.main-btn{
-margin-top:25px;
-padding:14px 30px;
-border-radius:50px;
-font-weight:800;
-font-size:15px;
-background:linear-gradient(135deg,#ff3e88,#a91f60);
-box-shadow:0 10px 30px #ff3e8844;
-transition:.3s;
-}
-
-.main-btn:hover{
-transform:translateY(-4px) scale(1.03);
-}
-
-/* الهيرو */
-
-.hero{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:30px 20px;
-}
-
-.hero-content{
-max-width:850px;
-}
-
-.eyebrow{
-color:#ff9bc0;
-letter-spacing:3px;
-font-size:13px;
-margin-bottom:15px;
-}
-
-.hero h1{
-font-size:clamp(45px,10vw,90px);
-background:linear-gradient(90deg,#fff,#ff82b1,#fff);
--webkit-background-clip:text;
-color:transparent;
-line-height:1.2;
-}
-
-.hero p{
-max-width:650px;
-margin:20px auto;
-color:#dfc4d0;
-font-size:17px;
-line-height:2;
-}
-
-.buttons{
-display:flex;
-justify-content:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.second-btn{
-margin-top:25px;
-padding:13px 25px;
-border-radius:50px;
-background:#ffffff0d;
-border:1px solid #ffffff1c;
-}
-
-/* الأقسام */
-
-section{
-width:92%;
-max-width:1000px;
-margin:auto;
-padding:75px 0;
-}
-
-.title{
-text-align:center;
-margin-bottom:35px;
-}
-
-.title h2{
-font-size:31px;
-}
-
-.title p{
-margin-top:7px;
-color:#bda7b3;
-}
-
-.card{
-background:#ffffff08;
-border:1px solid #ffffff12;
-border-radius:28px;
-padding:30px;
-backdrop-filter:blur(15px);
-box-shadow:0 20px 60px #0004;
-}
-
-/* العداد */
-
-.counter{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:14px;
-}
-
-.time{
-text-align:center;
-padding:25px 10px;
-background:#ffffff08;
-border-radius:20px;
-}
-
-.number{
-display:block;
-font-size:35px;
-font-weight:800;
-color:#ff8eb7;
-}
-
-.label{
-color:#cdb8c4;
-font-size:13px;
-}
-
-/* الرسالة */
-
-.message{
-text-align:center;
-font-size:17px;
-line-height:2.3;
-color:#f3dce6;
-}
-
-.message .heart{
-font-size:45px;
-margin-bottom:10px;
-}
-
-/* الذكريات */
-
-.memories{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-}
-
-.memory{
-min-height:220px;
-padding:25px;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-border-radius:23px;
-background:linear-gradient(145deg,#ffffff12,#ffffff04);
-border:1px solid #ffffff12;
-transition:.4s;
-cursor:pointer;
-}
-
-.memory:hover{
-transform:translateY(-8px);
-border-color:#ff70a655;
-}
-
-.memory-icon{
-font-size:55px;
-margin-bottom:15px;
-}
-
-.memory p{
-color:#c8b1bd;
-font-size:14px;
-margin-top:8px;
-}
-
-/* الخط الزمني */
-
-.timeline{
-position:relative;
-padding-right:25px;
-}
-
-.timeline:before{
-content:"";
-position:absolute;
-right:7px;
-top:0;
-bottom:0;
-width:2px;
-background:#ff609944;
-}
-
-.event{
-position:relative;
-margin-bottom:25px;
-padding:20px;
-border-radius:20px;
-background:#ffffff08;
-border:1px solid #ffffff10;
-}
-
-.event:before{
-content:"❤️";
-position:absolute;
-right:-12px;
-top:20px;
-font-size:18px;
-}
-
-.event h3{
-color:#ff9bc1;
-}
-
-.event p{
-color:#ceb9c4;
-line-height:1.9;
-margin-top:5px;
-}
-
-/* السر */
-
-.secret{
-text-align:center;
-}
-
-.secret-icon{
-font-size:60px;
-margin-bottom:15px;
-}
-
-/* الصور */
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-
-.photo{
-height:220px;
-border-radius:20px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:45px;
-background:
-linear-gradient(135deg,#ff438855,#6d174955);
-border:1px solid #ffffff15;
-}
-
-/* الفوتر */
-
-footer{
-text-align:center;
-padding:45px 20px;
-color:#927e89;
-border-top:1px solid #ffffff08;
-}
-
-/* قلوب الضغط */
-
-.click-heart{
-position:fixed;
-z-index:100000;
-pointer-events:none;
-font-size:25px;
-animation:fly 1.5s ease-out forwards;
-}
-
-@keyframes fly{
-0%{
-transform:translate(0,0) scale(.5) rotate(0);
-opacity:1;
-}
-100%{
-transform:translate(
-calc(-100px + 200px * var(--x)),
-calc(-100px - 180px * var(--y))
-) scale(1.5) rotate(40deg);
-opacity:0;
-}
-}
-
-@keyframes pulse{
-0%,100%{transform:scale(1)}
-50%{transform:scale(1.15)}
-}
-
-/* قلوب الخلفية */
-
-.bg-heart{
-position:fixed;
-bottom:-50px;
-pointer-events:none;
-z-index:-1;
-opacity:.25;
-animation:float 10s linear forwards;
-}
-
-@keyframes float{
-to{
-transform:translateY(-115vh) rotate(360deg);
-opacity:0;
-}
-}
-
-/* موبايل */
-
-@media(max-width:700px){
-
-.counter{
-grid-template-columns:repeat(2,1fr);
-}
-
-.memories{
-grid-template-columns:1fr;
-}
-
-.gallery{
-grid-template-columns:repeat(2,1fr);
-}
-
-.photo{
-height:160px;
-}
-
-section{
-padding:55px 0;
-}
-
-.card{
-padding:22px;
-}
-
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>القيصر دوت نت - إدارة الاشتراك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: #121a2a;
+      --bg-card-2: #182338;
+      --cyan: #00e5ff;
+      --gold: #f5b942;
+      --red: #ff4757;
+      --green: #2ed573;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    body.theme-indigo {
+      --bg-dark: #0b0d1f;
+      --bg-card: #141836;
+      --bg-card-2: #1d234d;
+      --cyan: #7c8cff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; overflow-x: hidden; padding-bottom: 86px; }
+
+    #login-screen {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 24px; background: radial-gradient(circle at top, #13293d 0%, var(--bg-dark) 65%);
+    }
+    .login-box {
+      width: 100%; max-width: 390px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); text-align: center;
+    }
+    .brand-logo-img { width: 100%; max-width: 260px; height: auto; border-radius: 18px; margin: 0 auto 14px; display: block; border: 1px solid rgba(245, 185, 66, 0.35); }
+    .logo-fallback {
+      width: 100%; max-width: 260px; margin: 0 auto 14px; padding: 14px; border-radius: 18px;
+      background: linear-gradient(135deg, #0c223d, #13355c); border: 1.5px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .logo-fallback .crown { color: var(--gold); font-size: 28px; }
+    .logo-fallback .name { color: var(--gold); font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .logo-fallback .sub { color: var(--cyan); font-size: 12px; font-weight: 700; }
+    .login-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+
+    .input-group { position: relative; margin-bottom: 13px; }
+    .input-group i { position: absolute; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 15px; }
+    html[dir="rtl"] .input-group i { right: 16px; }
+    html[dir="ltr"] .input-group i { left: 16px; }
+    .input-group input, .input-group select, .input-group textarea {
+      width: 100%; background: #0d1422; border: 1px solid var(--border); border-radius: 14px; color: #fff; font-size: 14px; outline: none;
+    }
+    html[dir="rtl"] .input-group input, html[dir="rtl"] .input-group select { padding: 13px 44px 13px 14px; }
+    html[dir="ltr"] .input-group input, html[dir="ltr"] .input-group select { padding: 13px 14px 13px 44px; }
+    .input-group textarea { padding: 12px; resize: vertical; min-height: 76px; }
+
+    .login-error { display: none; background: rgba(255, 71, 87, 0.14); border: 1px solid rgba(255, 71, 87, 0.4); color: #ff8a95; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
+    .btn-primary { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--cyan), #00a8cc); color: #05101c; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px; }
+    .btn-bio { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08); color: var(--cyan); font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; display: none; }
+
+    #app-screen { display: none; }
+    header {
+      position: sticky; top: 0; z-index: 50; background: rgba(10, 14, 23, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .header-title { display: flex; align-items: center; gap: 9px; }
+    .header-logo { width: 40px; height: 40px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(245, 185, 66, 0.45); }
+    .header-title .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .header-title h2 { font-size: 15px; font-weight: 800; }
+    .header-title h2 span { color: var(--gold); }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      position: relative; width: 40px; height: 40px; border-radius: 12px; background: var(--bg-card);
+      border: 1px solid var(--border); color: var(--text-main); font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .notif-badge {
+      position: absolute; top: -4px; left: -4px; min-width: 18px; height: 18px; border-radius: 999px;
+      background: var(--red); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+
+    .container { padding: 16px; max-width: 500px; margin: 0 auto; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .status-banner { background: linear-gradient(135deg, #132238, #0f1a2c); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 20px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .status-info small { color: var(--text-muted); font-size: 12px; }
+    .status-info h3 { font-size: 17px; font-weight: 800; color: var(--gold); }
+    .badge { padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 700; background: rgba(46, 213, 115, 0.15); color: var(--green); border: 1px solid rgba(46, 213, 115, 0.35); }
+    .badge.paused { background: rgba(255, 71, 87, 0.15); color: var(--red); border-color: rgba(255, 71, 87, 0.35); }
+
+    .gauge-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 16px; text-align: center; margin-bottom: 16px; }
+    .gauge-wrap { position: relative; width: 190px; height: 190px; margin: 0 auto 18px; }
+    .gauge-svg { width: 190px; height: 190px; transform: rotate(-90deg); }
+    .gauge-bg { fill: none; stroke: #1e293b; stroke-width: 14; }
+    .gauge-progress { fill: none; stroke: var(--cyan); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 160; transition: stroke-dashoffset 0.6s ease; }
+    .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .gauge-center .remain { font-size: 32px; font-weight: 800; line-height: 1.1; color: #fff; }
+    .gauge-center .unit { font-size: 13px; color: var(--cyan); font-weight: 700; }
+    .gauge-center .label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .stat-box { background: var(--bg-card-2); border-radius: 14px; padding: 10px 6px; border: 1px solid var(--border); }
+    .stat-box span { display: block; font-size: 11px; color: var(--text-muted); }
+    .stat-box strong { font-size: 14px; color: #fff; }
+
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .action-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .action-btn i { font-size: 22px; }
+    .action-btn.toggle-off i { color: var(--red); }
+    .action-btn.toggle-on i { color: var(--green); }
+    .action-btn.renew i { color: var(--gold); }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--cyan); }
+    .section-head { margin: 14px 2px 8px; }
+    .section-head h3 { font-size: 16px; font-weight: 800; color: #fff; }
+    .section-head p { font-size: 12px; color: var(--text-muted); }
+
+    .srv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .srv-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .srv-item {
+      background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    }
+    .srv-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .srv-item span { font-size: 11.5px; font-weight: 700; color: var(--text-main); }
+
+    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .list-row:last-child { border-bottom: none; }
+    .list-row .muted { color: var(--text-muted); font-size: 12px; }
+
+    .acc-hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .acc-days-circle { width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--cyan); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; background: #0d1422; }
+    .acc-days-circle strong { font-size: 20px; line-height: 1; color: var(--gold); }
+    .acc-days-circle span { font-size: 10px; color: var(--text-muted); }
+    .balance-pill { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 20px; background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.3); color: var(--cyan); font-size: 12px; font-weight: 700; }
+
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row-left { display: flex; align-items: center; gap: 12px; }
+    .menu-row-left i { color: var(--cyan); width: 20px; text-align: center; }
+    .menu-row.danger { color: var(--red); }
+    .menu-row.danger i { color: var(--red); }
+
+    .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #2b364d; border-radius: 25px; transition: 0.25s; }
+    .slider:before { content: ""; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
+    .switch input:checked + .slider { background: var(--cyan); }
+    .switch input:checked + .slider:before { transform: translateX(21px); }
+
+    .notif-card { padding: 12px; border-radius: 14px; background: var(--bg-card-2); border: 1px solid var(--border); margin-bottom: 10px; }
+    .notif-card.unread { border-color: rgba(0, 229, 255, 0.45); }
+    .notif-card strong { display: block; font-size: 13.5px; color: var(--gold); margin-bottom: 3px; }
+    .notif-card p { font-size: 12.5px; color: var(--text-main); }
+    .notif-card small { display: block; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+
+    .wallet-chip { padding: 11px 10px; border-radius: 12px; border: 1px solid var(--border); background: #0d1422; color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .wallet-chip.active { border-color: var(--cyan); background: rgba(0, 229, 255, 0.14); color: var(--cyan); }
+    .upload-box { background: #0d1422; border: 1.5px dashed rgba(0, 229, 255, 0.4); border-radius: 16px; padding: 16px 12px; text-align: center; margin-bottom: 13px; cursor: pointer; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12, 18, 30, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 6px 12px; z-index: 60; }
+    .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; width: 25%; }
+    .nav-btn i { font-size: 19px; }
+    .nav-btn.active { color: var(--cyan); }
+
+    .whatsapp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 14px; background: #25d366; color: #06180d; font-weight: 800; font-size: 14px; text-decoration: none; margin-top: 10px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 120; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-box { width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; max-height: 85vh; overflow-y: auto; }
+  </style>
 </head>
-
 <body>
 
-<!-- شاشة البداية -->
-
-<div id="intro">
-
-<div class="intro-box">
-
-<div class="big-heart">❤️</div>
-
-<h1>حكايتنا</h1>
-
-<p>
-مكان صغير يجمع أجمل ذكرياتنا
-<br>
-وكل لحظة جميلة تستحق أن تبقى للأبد.
-</p>
-
-<button class="main-btn" onclick="enterSite(event)">
-دخول إلى عالمنا ❤️
-</button>
-
-</div>
-
-</div>
-
-
-<!-- الرئيسية -->
-
-<header class="hero">
-
-<div class="hero-content">
-
-<div class="eyebrow">
-OUR BEAUTIFUL STORY
-</div>
-
-<h1>حكايتنا ❤️</h1>
-
-<p>
-ليست مجرد قصة عادية...
-إنها مجموعة من اللحظات والضحكات والكلام
-والذكريات التي أصبحت جزءًا من القلب.
-</p>
-
-<div class="buttons">
-
-<button class="main-btn" onclick="loveClick(event)">
-❤️ اضغط هنا
-</button>
-
-<button class="second-btn" onclick="goTo('memories')">
-✨ ذكرياتنا
-</button>
-
-</div>
-
-</div>
-
-</header>
-
-
-<!-- العداد -->
-
-<section id="counter">
-
-<div class="title">
-
-<h2>⏳ منذ بداية الحكاية</h2>
-
-<p>كل ثانية لها قيمة ❤️</p>
-
-</div>
-
-<div class="card">
-
-<div class="counter">
-
-<div class="time">
-<span class="number" id="days">0</span>
-<span class="label">يوم</span>
-</div>
-
-<div class="time">
-<span class="number" id="hours">0</span>
-<span class="label">ساعة</span>
-</div>
-
-<div class="time">
-<span class="number" id="minutes">0</span>
-<span class="label">دقيقة</span>
-</div>
-
-<div class="time">
-<span class="number" id="seconds">0</span>
-<span class="label">ثانية</span>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- الرسالة -->
-
-<section>
-
-<div class="title">
-<h2>💌 رسالة من القلب</h2>
-</div>
-
-<div class="card message">
-
-<div class="heart">❤️</div>
-
-بعض الأشخاص يدخلون حياتنا صدفة،
-<br>
-ثم يصبح وجودهم أجمل شيء فيها.
-
-<br><br>
-
-قد تمر الأيام وتتغير أشياء كثيرة،
-لكن هناك ذكريات تبقى دائمًا في القلب.
-
-<br><br>
-
-<strong>
-وهذه الصفحة مجرد بداية لحكاية جميلة لا تنتهي ❤️
-</strong>
-
-</div>
-
-</section>
-
-
-<!-- الذكريات -->
-
-<section id="memories">
-
-<div class="title">
-
-<h2>📸 أجمل الذكريات</h2>
-
-<p>اضغط على أي ذكرى لترى القلوب ❤️</p>
-
-</div>
-
-<div class="memories">
-
-<div class="memory" onclick="heartExplosion(event)">
-
-<div class="memory-icon">📸</div>
-
-<h3>أول ذكرى</h3>
-
-<p>
-أول لحظة بدأت فيها الحكاية.
-</p>
-
-</div>
-
-
-<div class="memory" onclick="heartExplosion(event)">
-
-<div class="memory-icon">💬</div>
-
-<h3>أول محادثة</h3>
-
-<p>
-كلمات بسيطة أصبحت ذكرى جميلة.
-</p>
-
-</div>
-
-
-<div class="memory" onclick="heartExplosion(event)">
-
-<div class="memory-icon">💕</div>
-
-<h3>لحظة مميزة</h3>
-
-<p>
-لحظة نتمنى أن تبقى للأبد.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- Timeline -->
-
-<section>
-
-<div class="title">
-
-<h2>📖 حكايتنا</h2>
-
-<p>محطات صغيرة من قصتنا</p>
-
-</div>
-
-<div class="card timeline">
-
-<div class="event">
-
-<h3>❤️ البداية</h3>
-
-<p>
-هنا بدأت أول صفحة من الحكاية.
-</p>
-
-</div>
-
-<div class="event">
-
-<h3>💬 أول كلام</h3>
-
-<p>
-كلمات بسيطة تحولت إلى ذكريات كثيرة.
-</p>
-
-</div>
-
-<div class="event">
-
-<h3>💕 أجمل لحظة</h3>
-
-<p>
-من اللحظات التي نتمنى أن تتكرر دائمًا.
-</p>
-
-</div>
-
-<div class="event">
-
-<h3>♾️ وما زالت الحكاية مستمرة</h3>
-
-<p>
-والأجمل أن هذه ليست النهاية...
-بل بداية لذكريات جديدة.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- معرض الصور -->
-
-<section>
-
-<div class="title">
-
-<h2>🖼️ صورنا</h2>
-
-<p>سنضع هنا صورنا الحقيقية لاحقًا ❤️</p>
-
-</div>
-
-<div class="gallery">
-
-<div class="photo" onclick="heartExplosion(event)">📷</div>
-
-<div class="photo" onclick="heartExplosion(event)">❤️</div>
-
-<div class="photo" onclick="heartExplosion(event)">📸</div>
-
-<div class="photo" onclick="heartExplosion(event)">💕</div>
-
-<div class="photo" onclick="heartExplosion(event)">💗</div>
-
-<div class="photo" onclick="heartExplosion(event)">✨</div>
-
-</div>
-
-</section>
-
-
-<!-- الغرفة السرية -->
-
-<section>
-
-<div class="card secret">
-
-<div class="secret-icon">🔐</div>
-
-<h2>الغرفة السرية</h2>
-
-<p style="color:#cdb8c4;margin-top:10px">
-مكان خاص لا يفتح إلا بكلمة السر ❤️
-</p>
-
-<button class="main-btn" onclick="secretRoom(event)">
-دخول للغرفة السرية
-</button>
-
-</div>
-
-</section>
-
-
-<footer>
-
-صُنعت بكل حب ❤️
-
-<br><br>
-
-© 2026 — حكايتنا
-
-</footer>
-
-
-<script>
-
-/* =========================
-   تاريخ بداية الحكاية
-========================= */
-
-const startDate =
-new Date("2007-12-27T00:00:00");
-
-
-function updateCounter(){
-
-const now = new Date();
-
-const difference = now - startDate;
-
-const days =
-Math.floor(
-difference/(1000*60*60*24)
-);
-
-const hours =
-Math.floor(
-(difference/(1000*60*60))%24
-);
-
-const minutes =
-Math.floor(
-(difference/(1000*60))%60
-);
-
-const seconds =
-Math.floor(
-(difference/1000)%60
-);
-
-document.getElementById("days").textContent=days;
-
-document.getElementById("hours").textContent=hours;
-
-document.getElementById("minutes").textContent=minutes;
-
-document.getElementById("seconds").textContent=seconds;
-
-}
-
-updateCounter();
-
-setInterval(updateCounter,1000);
-
-
-/* =========================
-   دخول الموقع
-========================= */
-
-function enterSite(event){
-
-heartExplosion(event);
-
-setTimeout(()=>{
-
-document
-.getElementById("intro")
-.classList.add("hide");
-
-},400);
-
-}
-
-
-/* =========================
-   قلوب كثيرة
-========================= */
-
-function heartExplosion(event){
-
-const x =
-event.clientX || window.innerWidth/2;
-
-const y =
-event.clientY || window.innerHeight/2;
-
-const hearts=[
-"❤️","💕","💗","💖","💓","💞","💘"
-];
-
-for(let i=0;i<45;i++){
-
-const heart=
-document.createElement("div");
-
-heart.className="click-heart";
-
-heart.textContent=
-hearts[
-Math.floor(Math.random()*hearts.length)
-];
-
-heart.style.left=x+"px";
-
-heart.style.top=y+"px";
-
-heart.style.setProperty(
-"--x",
-Math.random()
-);
-
-heart.style.setProperty(
-"--y",
-Math.random()
-);
-
-heart.style.fontSize=
-(15+Math.random()*30)+"px";
-
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-heart.remove();
-},1600);
-
-}
-
-}
-
-
-/* =========================
-   زر الحب
-========================= */
-
-function loveClick(event){
-
-heartExplosion(event);
-
-}
-
-
-/* =========================
-   الانتقال
-========================= */
-
-function goTo(id){
-
-document
-.getElementById(id)
-.scrollIntoView({
-behavior:"smooth"
-});
-
-setTimeout(()=>{
-
-heartExplosion({
-clientX:window.innerWidth/2,
-clientY:window.innerHeight/2
-});
-
-},600);
-
-}
-
-
-/* =========================
-   الغرفة السرية
-========================= */
-
-function secretRoom(event){
-
-heartExplosion(event);
-
-const password=
-prompt("🔐 أدخل كلمة السر:");
-
-if(password==="272006"){
-
-document.body.innerHTML=`
-
-<div style="
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:25px;
-background:
-radial-gradient(circle,#5c1738,#0a0309);
-font-family:Cairo,Arial;
-">
-
-<div>
-
-<div style="
-font-size:90px;
-animation:pulse 1.2s infinite;
-">
-❤️
-</div>
-
-<h1 style="
-font-size:42px;
-margin:20px 0;
-">
-الغرفة السرية
-</h1>
-
-<p style="
-color:#f3d6e4;
-line-height:2.3;
-font-size:18px;
-">
-أهلًا بك في مكاننا الخاص ❤️
-<br><br>
-هنا سنضع أسرارنا وأجمل ذكرياتنا.
-<br>
-مكان لا يخص إلا أصحاب الحكاية.
-<br><br>
-<strong>
-والحكاية ما زالت مستمرة... ♾️
-</strong>
-</p>
-
-<button
-onclick="location.reload()"
-style="
-margin-top:25px;
-padding:14px 30px;
-border:0;
-border-radius:30px;
-background:#ff4388;
-color:#fff;
-font-weight:bold;
-font-family:Cairo;
-cursor:pointer;
-">
-العودة ❤️
-</button>
-
-</div>
-
-</div>
-`;
-
-}else{
-
-alert("❌ كلمة السر غير صحيحة");
-
-}
-
-}
-
-
-/* =========================
-   قلوب خلفية
-========================= */
-
-function createBackgroundHeart(){
-
-const heart=
-document.createElement("div");
-
-heart.className="bg-heart";
-
-heart.textContent=
-["❤️","💕","💗","💖"][
-Math.floor(Math.random()*4)
-];
-
-heart.style.left=
-Math.random()*100+"vw";
-
-heart.style.fontSize=
-(15+Math.random()*25)+"px";
-
-heart.style.animationDuration=
-(7+Math.random()*7)+"s";
-
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-heart.remove();
-},15000);
-
-}
-
-setInterval(createBackgroundHeart,900);
-
-
-/* =========================
-   أي ضغطة في الصفحة
-========================= */
-
-document.addEventListener("click",(event)=>{
-
-if(
-event.target.tagName!=="BUTTON" &&
-!event.target.closest(".memory") &&
-!event.target.closest(".photo")
-){
-
-heartExplosion(event);
-
-}
-
-});
-
-</script>
-
-</body>
-</html>
+  <!-- شاشة الدخول -->
+  <section id="login-screen">
+    <div class="login-box">
+      <img src="logo.jpg" alt="لوجو القيصر دوت نت" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('login-fallback').style.display='flex';">
+      <div id="login-fallback" class="logo-fallback" style="display:none;">
+        <i class="fa-solid fa-crown crown"></i>
+        <div class="name">القيصر دوت نت</div>
+        <div class="sub">إدارة الباشمهندس رامي خالد</div>
+      </div>
+      <p>إدارة الباشمهندس رامي خالد • أدخل كود الدخول وبيانات الحساب</p>
+
+      <div class="input-group">
+        <i class="fa-solid fa-key"></i>
+        <input type="text" id="access-code-input" inputmode="numeric" value="3225" placeholder="كود الدخول (3225)">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" id="username-input" value="karim_2026" placeholder="اسم المستخدم" oninput="syncAccountFromUser()">
+      </div>
+      <div class="input-group">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" id="password-input" value="123456" placeholder="كلمة المرور">
+      </div>
+
+      <div class="login-error" id="login-error"></div>
+      <button type="button" class="btn-primary" onclick="login()">تسجيل الدخول</button>
+      <button type="button" class="btn-bio" id="bio-login-btn" onclick="loginWithBiometric()">
+        <i class="fa-solid fa-fingerprint"></i> دخول سريع بالبصمة
+      </button>
+    </div>
+  </section>
+
+  <!-- التطبيق -->
+  <div id="app-screen">
+    <header>
+      <div class="header-title">
+        <img src="logo.jpg" alt="القيصر دوت نت" class="header-logo" onerror="this.style.display='none'">
+        <span class="dot" id="header-dot"></span>
+        <h2>القيصر <span>دوت نت</span></h2>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" onclick="switchTab('notifications')" title="الإشعارات">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-badge" id="notif-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="toggleLang()" title="Language">
+          <i class="fa-solid fa-language"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- الرئيسية -->
+      <div id="tab-home" class="tab-page active">
+        <div class="status-banner">
+          <div class="status-info">
+            <small>الباقة الحالية</small>
+            <h3>سوبر 140 جيجابايت</h3>
+          </div>
+          <span class="badge" id="status-badge">متصل ونشط</span>
+        </div>
+
+        <div class="gauge-card">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 190 190">
+              <circle class="gauge-bg" cx="95" cy="95" r="80"></circle>
+              <circle class="gauge-progress" id="gauge-progress" cx="95" cy="95" r="80"></circle>
+            </svg>
+            <div class="gauge-center">
+              <div class="remain" id="remain-gb">65.0</div>
+              <div class="unit">GB</div>
+              <div class="label" id="used-percent-label">عدّت 53% من الباقة</div>
+            </div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box"><span>المستهلك</span><strong id="used-gb-text">75.0 GB</strong></div>
+            <div class="stat-box"><span>الأيام المتبقية</span><strong style="color: var(--gold);">18</strong></div>
+            <div class="stat-box"><span>السرعة</span><strong style="color: var(--cyan);">5 Mbps</strong></div>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <button type="button" class="action-btn toggle-off" id="toggle-net-btn" onclick="toggleInternet()">
+            <i class="fa-solid fa-power-off"></i>
+            <span id="toggle-net-text">إيقاف الإنترنت مؤقتًا</span>
+          </button>
+          <button type="button" class="action-btn renew" onclick="switchTab('services')">
+            <i class="fa-solid fa-bolt"></i>
+            <span>تجديد الباقة الآن</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- الاستهلاك -->
+      <div id="tab-usage" class="tab-page">
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-gauge-high"></i> محاكاة استهلاك الباقة (لاختبار الإشعارات)</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <button type="button" class="wallet-chip" onclick="simulateUsage(20, 18)">20% (عادي)</button>
+            <button type="button" class="wallet-chip" onclick="simulateUsage(55, 12)">55% (عدّت النص)</button>
+            <button type="button" class="wallet-chip" onclick="simulateUsage(100, 0)">100% (خلصت)</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> سجل الجلسات الأخيرة</div>
+          <div class="list-row"><div><strong>25 ديسمبر 2026</strong><div class="muted">14h 22m</div></div><strong style="color: var(--cyan);">6.4 GB</strong></div>
+          <div class="list-row"><div><strong>24 ديسمبر 2026</strong><div class="muted">11h 05m</div></div><strong style="color: var(--cyan);">4.8 GB</strong></div>
+        </div>
+      </div>
+
+      <!-- الخدمات (شكل السكرين) -->
+      <div id="tab-services" class="tab-page">
+        <div class="section-head"><h3>الباقة</h3><p>التجديد والتغيير والإضافات</p></div>
+        <div class="card srv-grid-3">
+          <div class="srv-item" onclick="openServiceAction('extra')"><div class="srv-icon" style="background:rgba(168,85,247,0.18);color:#c084fc;"><i class="fa-solid fa-circle-plus"></i></div><span>باقة إضافية</span></div>
+          <div class="srv-item" onclick="openServiceAction('renew')"><div class="srv-icon" style="background:rgba(46,213,115,0.18);color:var(--green);"><i class="fa-solid fa-arrows-rotate"></i></div><span>جدد الباقة الآن</span></div>
+          <div class="srv-item" onclick="openServiceAction('change')"><div class="srv-icon" style="background:rgba(245,185,66,0.18);color:var(--gold);"><i class="fa-solid fa-right-left"></i></div><span>تغيير الباقة</span></div>
+        </div>
+
+        <div class="section-head"><h3>خدمات الشبكة</h3><p>الراوتر والواي فاي وخدمات إضافية من شركتك</p></div>
+        <div class="card srv-grid-2">
+          <div class="srv-item" onclick="openServiceAction('calc')"><div class="srv-icon" style="background:rgba(148,163,184,0.18);color:#cbd5e1;"><i class="fa-solid fa-calculator"></i></div><span>حاسبة الاستهلاك</span></div>
+          <div class="srv-item" onclick="openServiceAction('wifi')"><div class="srv-icon" style="background:rgba(0
