@@ -2,804 +2,342 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>القيصر دوت نت - إدارة الاشتراك</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصحف المعلّم — بوابة شاملة</title>
   <style>
     :root {
-      --bg-dark: #0a0e17;
-      --bg-card: #121a2a;
-      --bg-card-2: #182338;
-      --cyan: #00e5ff;
-      --gold: #f5b942;
-      --red: #ff4757;
-      --green: #2ed573;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #080c12; --surface: #0f1622; --surface-2: #162032;
+      --border: rgba(212,175,55,0.28); --gold: #d4af37; --gold-soft: rgba(212,175,55,0.15);
+      --cyan: #22d3ee; --cyan-soft: rgba(34,211,238,0.15); --text: #eef2f7; --muted: #9aa7b8;
     }
-    body.theme-indigo {
-      --bg-dark: #0b0d1f;
-      --bg-card: #141836;
-      --bg-card-2: #1d234d;
-      --cyan: #7c8cff;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 92px;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; overflow-x: hidden; padding-bottom: 86px; }
-
-    #login-screen {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      padding: 24px; background: radial-gradient(circle at top, #13293d 0%, var(--bg-dark) 65%);
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: #0b1019;
+      border-bottom: 1px solid var(--border); padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
-    .login-box {
-      width: 100%; max-width: 390px; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 24px; padding: 28px 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); text-align: center;
+    .brand h1 { font-size: 16px; color: var(--gold); }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .nav-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
+      background: var(--surface); border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .brand-logo-img { width: 100%; max-width: 260px; height: auto; border-radius: 18px; margin: 0 auto 14px; display: block; border: 1px solid rgba(245, 185, 66, 0.35); }
-    .logo-fallback {
-      width: 100%; max-width: 260px; margin: 0 auto 14px; padding: 14px; border-radius: 18px;
-      background: linear-gradient(135deg, #0c223d, #13355c); border: 1.5px solid var(--gold);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    .tab-btn {
+      white-space: nowrap; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted); padding: 7px 14px; font-size: 13px; font-weight: 700;
     }
-    .logo-fallback .crown { color: var(--gold); font-size: 28px; }
-    .logo-fallback .name { color: var(--gold); font-size: 22px; font-weight: 800; line-height: 1.1; }
-    .logo-fallback .sub { color: var(--cyan); font-size: 12px; font-weight: 700; }
-    .login-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
-
-    .input-group { position: relative; margin-bottom: 13px; }
-    .input-group i { position: absolute; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 15px; }
-    html[dir="rtl"] .input-group i { right: 16px; }
-    html[dir="ltr"] .input-group i { left: 16px; }
-    .input-group input, .input-group select, .input-group textarea {
-      width: 100%; background: #0d1422; border: 1px solid var(--border); border-radius: 14px; color: #fff; font-size: 14px; outline: none;
+    .tab-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 16px; margin-bottom: 12px;
     }
-    html[dir="rtl"] .input-group input, html[dir="rtl"] .input-group select { padding: 13px 44px 13px 14px; }
-    html[dir="ltr"] .input-group input, html[dir="ltr"] .input-group select { padding: 13px 14px 13px 44px; }
-    .input-group textarea { padding: 12px; resize: vertical; min-height: 76px; }
-
-    .login-error { display: none; background: rgba(255, 71, 87, 0.14); border: 1px solid rgba(255, 71, 87, 0.4); color: #ff8a95; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
-    .btn-primary { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--cyan), #00a8cc); color: #05101c; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 4px; }
-    .btn-bio { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.08); color: var(--cyan); font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 10px; display: none; }
-
-    #app-screen { display: none; }
-    header {
-      position: sticky; top: 0; z-index: 50; background: rgba(10, 14, 23, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    select, button {
+      border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); padding: 8px 12px; font-size: 13px; cursor: pointer;
     }
-    .header-title { display: flex; align-items: center; gap: 9px; }
-    .header-logo { width: 40px; height: 40px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(245, 185, 66, 0.45); }
-    .header-title .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-    .header-title h2 { font-size: 15px; font-weight: 800; }
-    .header-title h2 span { color: var(--gold); }
-    .header-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      position: relative; width: 40px; height: 40px; border-radius: 12px; background: var(--bg-card);
-      border: 1px solid var(--border); color: var(--text-main); font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    button.gold { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    button.cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+    .ayah-text { font-size: 26px; line-height: 2; text-align: right; margin: 10px 0; }
+    .word { display: inline-block; padding: 0 3px; border-radius: 6px; cursor: pointer; }
+    .word:hover { background: var(--gold-soft); color: #fde68a; }
+    .tafsir-box {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(34,211,238,0.08); border-right: 3px solid var(--cyan); font-size: 14px; line-height: 1.8;
     }
-    .notif-badge {
-      position: absolute; top: -4px; left: -4px; min-width: 18px; height: 18px; border-radius: 999px;
-      background: var(--red); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    .tafsir-box.open { display: block; }
+    .tasbeeh-center { text-align: center; padding: 20px; }
+    .tasbeeh-count { font-size: 56px; font-weight: 800; color: var(--gold); margin: 12px 0; }
+    .tasbeeh-btn {
+      width: 150px; height: 150px; border-radius: 50%; font-size: 22px; font-weight: 800;
+      border: 2px solid var(--gold); background: var(--gold-soft); color: var(--gold);
     }
-
-    .container { padding: 16px; max-width: 500px; margin: 0 auto; }
-    .tab-page { display: none; }
-    .tab-page.active { display: block; }
-
-    .status-banner { background: linear-gradient(135deg, #132238, #0f1a2c); border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 20px; padding: 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .status-info small { color: var(--text-muted); font-size: 12px; }
-    .status-info h3 { font-size: 17px; font-weight: 800; color: var(--gold); }
-    .badge { padding: 6px 14px; border-radius: 30px; font-size: 12px; font-weight: 700; background: rgba(46, 213, 115, 0.15); color: var(--green); border: 1px solid rgba(46, 213, 115, 0.35); }
-    .badge.paused { background: rgba(255, 71, 87, 0.15); color: var(--red); border-color: rgba(255, 71, 87, 0.35); }
-
-    .gauge-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; padding: 24px 16px; text-align: center; margin-bottom: 16px; }
-    .gauge-wrap { position: relative; width: 190px; height: 190px; margin: 0 auto 18px; }
-    .gauge-svg { width: 190px; height: 190px; transform: rotate(-90deg); }
-    .gauge-bg { fill: none; stroke: #1e293b; stroke-width: 14; }
-    .gauge-progress { fill: none; stroke: var(--cyan); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 160; transition: stroke-dashoffset 0.6s ease; }
-    .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-    .gauge-center .remain { font-size: 32px; font-weight: 800; line-height: 1.1; color: #fff; }
-    .gauge-center .unit { font-size: 13px; color: var(--cyan); font-weight: 700; }
-    .gauge-center .label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-    .stat-box { background: var(--bg-card-2); border-radius: 14px; padding: 10px 6px; border: 1px solid var(--border); }
-    .stat-box span { display: block; font-size: 11px; color: var(--text-muted); }
-    .stat-box strong { font-size: 14px; color: #fff; }
-
-    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .action-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 16px 12px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
-    .action-btn i { font-size: 22px; }
-    .action-btn.toggle-off i { color: var(--red); }
-    .action-btn.toggle-on i { color: var(--green); }
-    .action-btn.renew i { color: var(--gold); }
-
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
-    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; color: var(--cyan); }
-    .section-head { margin: 14px 2px 8px; }
-    .section-head h3 { font-size: 16px; font-weight: 800; color: #fff; }
-    .section-head p { font-size: 12px; color: var(--text-muted); }
-
-    .srv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .srv-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .srv-item {
-      background: var(--bg-card-2); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    .player-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0d1420;
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .srv-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .srv-item span { font-size: 11.5px; font-weight: 700; color: var(--text-main); }
-
-    .list-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-    .list-row:last-child { border-bottom: none; }
-    .list-row .muted { color: var(--text-muted); font-size: 12px; }
-
-    .acc-hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .acc-days-circle { width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--cyan); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; background: #0d1422; }
-    .acc-days-circle strong { font-size: 20px; line-height: 1; color: var(--gold); }
-    .acc-days-circle span { font-size: 10px; color: var(--text-muted); }
-    .balance-pill { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 20px; background: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.3); color: var(--cyan); font-size: 12px; font-weight: 700; }
-
-    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
-    .menu-row:last-child { border-bottom: none; }
-    .menu-row-left { display: flex; align-items: center; gap: 12px; }
-    .menu-row-left i { color: var(--cyan); width: 20px; text-align: center; }
-    .menu-row.danger { color: var(--red); }
-    .menu-row.danger i { color: var(--red); }
-
-    .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; inset: 0; background: #2b364d; border-radius: 25px; transition: 0.25s; }
-    .slider:before { content: ""; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.25s; }
-    .switch input:checked + .slider { background: var(--cyan); }
-    .switch input:checked + .slider:before { transform: translateX(21px); }
-
-    .notif-card { padding: 12px; border-radius: 14px; background: var(--bg-card-2); border: 1px solid var(--border); margin-bottom: 10px; }
-    .notif-card.unread { border-color: rgba(0, 229, 255, 0.45); }
-    .notif-card strong { display: block; font-size: 13.5px; color: var(--gold); margin-bottom: 3px; }
-    .notif-card p { font-size: 12.5px; color: var(--text-main); }
-    .notif-card small { display: block; margin-top: 6px; font-size: 11px; color: var(--text-muted); }
-
-    .wallet-chip { padding: 11px 10px; border-radius: 12px; border: 1px solid var(--border); background: #0d1422; color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer; }
-    .wallet-chip.active { border-color: var(--cyan); background: rgba(0, 229, 255, 0.14); color: var(--cyan); }
-    .upload-box { background: #0d1422; border: 1.5px dashed rgba(0, 229, 255, 0.4); border-radius: 16px; padding: 16px 12px; text-align: center; margin-bottom: 13px; cursor: pointer; }
-
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12, 18, 30, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 6px 12px; z-index: 60; }
-    .nav-btn { background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; width: 25%; }
-    .nav-btn i { font-size: 19px; }
-    .nav-btn.active { color: var(--cyan); }
-
-    .whatsapp-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px; border-radius: 14px; background: #25d366; color: #06180d; font-weight: 800; font-size: 14px; text-decoration: none; margin-top: 10px; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 120; display: none; align-items: center; justify-content: center; padding: 18px; }
-    .modal-box { width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; max-height: 85vh; overflow-y: auto; }
+    .toast {
+      position: fixed; top: 112px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-2); border: 1px solid var(--cyan); padding: 8px 14px;
+      border-radius: 999px; font-size: 12.5px; display: none; z-index: 50;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-
-  <!-- شاشة الدخول -->
-  <section id="login-screen">
-    <div class="login-box">
-      <img src="logo.jpg" alt="لوجو القيصر دوت نت" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('login-fallback').style.display='flex';">
-      <div id="login-fallback" class="logo-fallback" style="display:none;">
-        <i class="fa-solid fa-crown crown"></i>
-        <div class="name">القيصر دوت نت</div>
-        <div class="sub">إدارة الباشمهندس رامي خالد</div>
-      </div>
-      <p>إدارة الباشمهندس رامي خالد • أدخل كود الدخول وبيانات الحساب</p>
-
-      <div class="input-group">
-        <i class="fa-solid fa-key"></i>
-        <input type="text" id="access-code-input" inputmode="numeric" value="3225" placeholder="كود الدخول (3225)">
-      </div>
-      <div class="input-group">
-        <i class="fa-solid fa-user"></i>
-        <input type="text" id="username-input" value="karim_2026" placeholder="اسم المستخدم" oninput="syncAccountFromUser()">
-      </div>
-      <div class="input-group">
-        <i class="fa-solid fa-lock"></i>
-        <input type="password" id="password-input" value="123456" placeholder="كلمة المرور">
-      </div>
-
-      <div class="login-error" id="login-error"></div>
-      <button type="button" class="btn-primary" onclick="login()">تسجيل الدخول</button>
-      <button type="button" class="btn-bio" id="bio-login-btn" onclick="loginWithBiometric()">
-        <i class="fa-solid fa-fingerprint"></i> دخول سريع بالبصمة
-      </button>
+  <header class="topbar">
+    <div class="brand">
+      <h1>مصحف المعلّم</h1>
+      <p>مصحف • صوت بس • سبحة • أذكار • قصص • وضع النوم</p>
     </div>
-  </section>
+    <select id="globalReciter">
+      <option value="Alafasy_128kbps">مشاري العفاسي</option>
+      <option value="Husary_Mujawwad_128kbps">محمود خليل الحصري</option>
+      <option value="Minshawi_Murattal_128kbps">محمد صديق المنشاوي</option>
+      <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option>
+      <option value="Sudais_128kbps">عبد الرحمن السديس</option>
+    </select>
+  </header>
 
-  <!-- التطبيق -->
-  <div id="app-screen">
-    <header>
-      <div class="header-title">
-        <img src="logo.jpg" alt="القيصر دوت نت" class="header-logo" onerror="this.style.display='none'">
-        <span class="dot" id="header-dot"></span>
-        <h2>القيصر <span>دوت نت</span></h2>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="mushaf">المصحف</button>
+    <button class="tab-btn" data-tab="audioOnly">صوت بس</button>
+    <button class="tab-btn" data-tab="tasbeeh">السبحة</button>
+    <button class="tab-btn" data-tab="adhkar">الأذكار</button>
+    <button class="tab-btn" data-tab="stories">القصص</button>
+    <button class="tab-btn" data-tab="sleep">وضع النوم</button>
+  </nav>
+
+  <main class="container">
+    <section class="section active" id="tab-mushaf">
+      <div class="card">
+        <div class="controls">
+          <select id="surahSelect"></select>
+          <button class="gold" id="toggleAllTafsir">إظهار التفسير الميسر</button>
+          <button class="cyan" id="toggleTeacher">وضع المعلّم: مفعل</button>
+        </div>
+        <div id="mushafStatus" style="font-size:12.5px;color:var(--muted);">جاري التحميل...</div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="icon-btn" onclick="switchTab('notifications')" title="الإشعارات">
-          <i class="fa-solid fa-bell"></i>
-          <span class="notif-badge" id="notif-count">0</span>
-        </button>
-        <button type="button" class="icon-btn" onclick="toggleLang()" title="Language">
-          <i class="fa-solid fa-language"></i>
-        </button>
+      <div id="ayahsList"></div>
+    </section>
+
+    <section class="section" id="tab-audioOnly">
+      <div class="card">
+        <h2 style="color:var(--gold);margin-bottom:8px;">صوت بس (تشغيل مستمر)</h2>
+        <div class="controls">
+          <select id="radioSurahSelect"></select>
+          <button class="gold" id="radioPlayBtn">تشغيل السورة كاملة</button>
+        </div>
+        <div id="radioStatus" style="font-size:13px;color:var(--cyan);">جاهز</div>
       </div>
-    </header>
+    </section>
 
-    <main class="container">
-      <!-- الرئيسية -->
-      <div id="tab-home" class="tab-page active">
-        <div class="status-banner">
-          <div class="status-info">
-            <small>الباقة الحالية</small>
-            <h3>سوبر 140 جيجابايت</h3>
-          </div>
-          <span class="badge" id="status-badge">متصل ونشط</span>
-        </div>
-
-        <div class="gauge-card">
-          <div class="gauge-wrap">
-            <svg class="gauge-svg" viewBox="0 0 190 190">
-              <circle class="gauge-bg" cx="95" cy="95" r="80"></circle>
-              <circle class="gauge-progress" id="gauge-progress" cx="95" cy="95" r="80"></circle>
-            </svg>
-            <div class="gauge-center">
-              <div class="remain" id="remain-gb">65.0</div>
-              <div class="unit">GB</div>
-              <div class="label" id="used-percent-label">عدّت 53% من الباقة</div>
-            </div>
-          </div>
-          <div class="stats-row">
-            <div class="stat-box"><span>المستهلك</span><strong id="used-gb-text">75.0 GB</strong></div>
-            <div class="stat-box"><span>الأيام المتبقية</span><strong style="color: var(--gold);">18</strong></div>
-            <div class="stat-box"><span>السرعة</span><strong style="color: var(--cyan);">5 Mbps</strong></div>
-          </div>
-        </div>
-
-        <div class="actions-grid">
-          <button type="button" class="action-btn toggle-off" id="toggle-net-btn" onclick="toggleInternet()">
-            <i class="fa-solid fa-power-off"></i>
-            <span id="toggle-net-text">إيقاف الإنترنت مؤقتًا</span>
-          </button>
-          <button type="button" class="action-btn renew" onclick="switchTab('services')">
-            <i class="fa-solid fa-bolt"></i>
-            <span>تجديد الباقة الآن</span>
-          </button>
-        </div>
+    <section class="section" id="tab-tasbeeh">
+      <div class="card tasbeeh-center">
+        <div class="tasbeeh-count" id="tasbeehCount">0</div>
+        <button class="tasbeeh-btn" id="tasbeehTapBtn">سبّح</button>
+        <div style="margin-top:12px;"><button id="tasbeehResetBtn">تصفير</button></div>
       </div>
+    </section>
 
-      <!-- الاستهلاك -->
-      <div id="tab-usage" class="tab-page">
-        <div class="card">
-          <div class="card-title"><i class="fa-solid fa-gauge-high"></i> محاكاة استهلاك الباقة (لاختبار الإشعارات)</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-            <button type="button" class="wallet-chip" onclick="simulateUsage(20, 18)">20% (عادي)</button>
-            <button type="button" class="wallet-chip" onclick="simulateUsage(55, 12)">55% (عدّت النص)</button>
-            <button type="button" class="wallet-chip" onclick="simulateUsage(100, 0)">100% (خلصت)</button>
-          </div>
+    <section class="section" id="tab-adhkar">
+      <div id="adhkarList"></div>
+    </section>
+
+    <section class="section" id="tab-stories">
+      <div id="storiesList"></div>
+    </section>
+
+    <section class="section" id="tab-sleep">
+      <div class="card">
+        <h2 style="color:var(--gold);margin-bottom:8px;">وضع النوم</h2>
+        <div class="controls">
+          <select id="sleepMinutes">
+            <option value="15">15 دقيقة</option>
+            <option value="30" selected>30 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+          </select>
+          <button class="gold" id="startSleepBtn">بدء وضع النوم</button>
         </div>
-        <div class="card">
-          <div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> سجل الجلسات الأخيرة</div>
-          <div class="list-row"><div><strong>25 ديسمبر 2026</strong><div class="muted">14h 22m</div></div><strong style="color: var(--cyan);">6.4 GB</strong></div>
-          <div class="list-row"><div><strong>24 ديسمبر 2026</strong><div class="muted">11h 05m</div></div><strong style="color: var(--cyan);">4.8 GB</strong></div>
-        </div>
+        <div id="sleepCountdown" style="font-size:13px;color:var(--cyan);">متوقف</div>
       </div>
+    </section>
+  </main>
 
-      <!-- الخدمات (شكل السكرين) -->
-      <div id="tab-services" class="tab-page">
-        <div class="section-head"><h3>الباقة</h3><p>التجديد والتغيير والإضافات</p></div>
-        <div class="card srv-grid-3">
-          <div class="srv-item" onclick="openServiceAction('extra')"><div class="srv-icon" style="background:rgba(168,85,247,0.18);color:#c084fc;"><i class="fa-solid fa-circle-plus"></i></div><span>باقة إضافية</span></div>
-          <div class="srv-item" onclick="openServiceAction('renew')"><div class="srv-icon" style="background:rgba(46,213,115,0.18);color:var(--green);"><i class="fa-solid fa-arrows-rotate"></i></div><span>جدد الباقة الآن</span></div>
-          <div class="srv-item" onclick="openServiceAction('change')"><div class="srv-icon" style="background:rgba(245,185,66,0.18);color:var(--gold);"><i class="fa-solid fa-right-left"></i></div><span>تغيير الباقة</span></div>
-        </div>
-
-        <div class="section-head"><h3>خدمات الشبكة</h3><p>الراوتر والواي فاي وخدمات إضافية من شركتك</p></div>
-        <div class="card srv-grid-2">
-          <div class="srv-item" onclick="openServiceAction('calc')"><div class="srv-icon" style="background:rgba(148,163,184,0.18);color:#cbd5e1;"><i class="fa-solid fa-calculator"></i></div><span>حاسبة الاستهلاك</span></div>
-          <div class="srv-item" onclick="openServiceAction('wifi')"><div class="srv-icon" style="background:rgba(0,229,255,0.18);color:var(--cyan);"><i class="fa-solid fa-wifi"></i></div><span>الواي فاي</span></div>
-        </div>
-
-        <div class="section-head"><h3>الشحن والفواتير</h3><p>اشحن رصيدك وتابع فواتيرك</p></div>
-        <div class="card srv-grid-3">
-          <div class="srv-item" onclick="openServiceAction('bills')"><div class="srv-icon" style="background:rgba(148,163,184,0.18);color:#cbd5e1;"><i class="fa-solid fa-file-invoice"></i></div><span>الفواتير</span></div>
-          <div class="srv-item" onclick="openServiceAction('balance')"><div class="srv-icon" style="background:rgba(46,213,115,0.18);color:var(--green);"><i class="fa-solid fa-square-plus"></i></div><span>شحن رصيد</span></div>
-          <div class="srv-item" onclick="openServiceAction('card')"><div class="srv-icon" style="background:rgba(59,130,246,0.18);color:#60a5fa;"><i class="fa-regular fa-credit-card"></i></div><span>شحن كارت</span></div>
-          <div class="srv-item" onclick="openServiceAction('online')"><div class="srv-icon" style="background:rgba(16,185,129,0.18);color:#34d399;"><i class="fa-solid fa-file-circle-check"></i></div><span>مدفوعات أونلاين</span></div>
-          <div class="srv-item" onclick="openServiceAction('statement')"><div class="srv-icon" style="background:rgba(100,116,139,0.22);color:#e2e8f0;"><i class="fa-solid fa-building-columns"></i></div><span>كشف الحساب</span></div>
-          <div class="srv-item" onclick="openServiceAction('payments')"><div class="srv-icon" style="background:rgba(245,185,66,0.18);color:var(--gold);"><i class="fa-solid fa-money-bill-wave"></i></div><span>المدفوعات</span></div>
-        </div>
-
-        <div class="card" id="payment-box">
-          <div class="card-title"><i class="fa-solid fa-wallet"></i> الدفع عبر InstaPay والمحافظ</div>
-          <div class="input-group">
-            <i class="fa-solid fa-box-open"></i>
-            <select id="package-select" onchange="updatePaySummary()">
-              <option value="سوبر 140 جيجابايت - 100 جنيه" selected>سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه</option>
-              <option value="باقة 250 جيجا - 300 جنيه">باقة 250 جيجا (300 جنيه)</option>
-              <option value="باقة 500 جيجا - 550 جنيه">باقة 500 جيجا (550 جنيه)</option>
-            </select>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;">
-            <button type="button" class="wallet-chip active" data-method="InstaPay" data-target="010558115" onclick="selectWallet(this)" style="grid-column:span 2;">InstaPay (010558115)</button>
-            <button type="button" class="wallet-chip" data-method="فودافون كاش" data-target="01030434299" onclick="selectWallet(this)">فودافون كاش</button>
-            <button type="button" class="wallet-chip" data-method="اتصالات كاش" data-target="01030434299" onclick="selectWallet(this)">اتصالات كاش</button>
-            <button type="button" class="wallet-chip" data-method="أورنج كاش" data-target="01032447101" onclick="selectWallet(this)">أورنج كاش</button>
-            <button type="button" class="wallet-chip" data-method="WE Pay" data-target="01032447101" onclick="selectWallet(this)">WE Pay</button>
-          </div>
-          <div style="background:#0d1422;border:1px solid rgba(245,185,66,0.35);border-radius:16px;padding:12px;text-align:center;margin-bottom:12px;">
-            <div id="pay-method-label" style="font-size:12px;color:var(--cyan);font-weight:700;">InstaPay</div>
-            <div id="pay-target-value" style="font-size:19px;font-weight:800;color:var(--gold);direction:ltr;user-select:all;">010558115</div>
-          </div>
-          <div class="input-group"><i class="fa-solid fa-user-check"></i><input type="text" id="sender-name" placeholder="اسم المحوِّل (مثال: كريم خالد)" oninput="updatePaySummary()"></div>
-          <div class="upload-box" onclick="document.getElementById('receipt-file').click()">
-            <input type="file" id="receipt-file" accept="image/*" style="display:none;" onchange="handleReceiptUpload(this)">
-            <div id="upload-placeholder"><i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--cyan);margin-bottom:4px;display:block;"></i><strong style="font-size:13px;">رفع صورة الإيصال / الاسكرين شوت</strong></div>
-            <div id="upload-preview-wrap" style="display:none;"><img id="receipt-preview" src="" alt="الإيصال" style="max-width:100%;max-height:170px;border-radius:12px;display:block;margin:0 auto 6px;"><div id="receipt-filename" style="font-size:12px;color:var(--gold);"></div></div>
-          </div>
-          <div class="input-group"><i class="fa-solid fa-phone"></i><input type="tel" id="sender-phone" placeholder="الرقم اللي حوّلت منه (أو حساب InstaPay)" oninput="updatePaySummary()"></div>
-          <a id="pay-whatsapp-btn" class="whatsapp-btn" href="#" target="_blank" onclick="return validateAndSendPayment()"><i class="fa-brands fa-whatsapp"></i> تأكيد التحويل وإرسال البيانات</a>
-        </div>
-      </div>
-
-      <!-- حسابي -->
-      <div id="tab-account" class="tab-page">
-        <div class="card acc-hero">
-          <div>
-            <h3 id="acc-name" style="font-size:18px;font-weight:800;color:#fff;">كريم خالد</h3>
-            <div class="muted" id="acc-plan-line">01040077271 • سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه</div>
-            <span class="balance-pill" id="acc-balance">رصيد الحساب: 0 جنيه</span>
-          </div>
-          <div class="acc-days-circle"><strong id="acc-days">18</strong><span>يوم</span></div>
-        </div>
-
-        <div class="card">
-          <div class="list-row"><div><div class="muted">رقم الموبايل</div><strong id="acc-phone">01040077271</strong></div><button type="button" onclick="editPhone()" style="background:none;border:none;color:var(--cyan);font-weight:800;cursor:pointer;">تعديل</button></div>
-          <div class="list-row"><div><div class="muted">رقم الحساب</div><strong id="acc-number">1032</strong></div><i class="fa-solid fa-hashtag" style="color:var(--text-muted);"></i></div>
-          <div class="list-row"><div><div class="muted">مشترك من</div><strong>2024-11-02</strong></div><i class="fa-regular fa-calendar" style="color:var(--text-muted);"></i></div>
-        </div>
-
-        <div class="card">
-          <div class="menu-row" onclick="switchTab('notifications')"><div class="menu-row-left"><i class="fa-solid fa-bell"></i><strong>الإشعارات</strong></div><span id="acc-notif-count" style="color:var(--cyan);font-weight:700;">0</span></div>
-          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-fingerprint"></i><div><strong>البصمة لما تفتح التطبيق</strong><div class="muted">محدش غيرك يقدر يفتح حسابك من الموبايل ده</div></div></div><label class="switch"><input type="checkbox" id="bio-toggle" onchange="toggleBio(this)"><span class="slider"></span></label></div>
-          <div class="menu-row" onclick="toggleLang()"><div class="menu-row-left"><i class="fa-solid fa-language"></i><strong>اللغة</strong></div><span id="lang-current" style="color:var(--text-muted);font-size:13px;">العربية &lt;</span></div>
-          <div class="menu-row" onclick="switchTab('settings')"><div class="menu-row-left"><i class="fa-solid fa-sliders"></i><strong>الإعدادات</strong></div><i class="fa-solid fa-chevron-left" style="color:var(--text-muted);"></i></div>
-          <div class="menu-row danger" onclick="logout()"><div class="menu-row-left"><i class="fa-solid fa-right-from-bracket"></i><strong>تسجيل الخروج</strong></div><i class="fa-solid fa-chevron-left"></i></div>
-        </div>
-      </div>
-
-      <!-- الإعدادات العامة -->
-      <div id="tab-settings" class="tab-page">
-        <div class="card">
-          <div class="card-title"><i class="fa-solid fa-arrow-right" style="cursor:pointer;" onclick="switchTab('account')"></i> إعدادات عامة</div>
-          <div class="menu-row" onclick="toggleLang()"><div class="menu-row-left"><i class="fa-solid fa-globe"></i><div><strong>اللغة</strong><div class="muted" id="settings-lang-sub">العربية</div></div></div><i class="fa-solid fa-chevron-left"></i></div>
-          <div class="menu-row" onclick="toggleTheme()"><div class="menu-row-left"><i class="fa-solid fa-palette"></i><div><strong>المظهر</strong><div class="muted" id="settings-theme-sub">Qaysar Dark</div></div></div><i class="fa-solid fa-chevron-left"></i></div>
-          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-rotate"></i><strong>عرض استهلاك البيانات في الإشعارات</strong></div><label class="switch"><input type="checkbox" id="notif-usage-toggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
-          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-bell"></i><strong>تنبيهات التفعيل وانتهاء الاشتراك</strong></div><label class="switch"><input type="checkbox" id="notif-expiry-toggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
-        </div>
-      </div>
-
-      <!-- الإشعارات -->
-      <div id="tab-notifications" class="tab-page">
-        <div class="card">
-          <div class="card-title" style="justify-content:space-between;">
-            <span><i class="fa-solid fa-bell"></i> الإشعارات</span>
-            <button type="button" onclick="markAllRead()" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;">تحديد الكل مقروء</button>
-          </div>
-          <div id="notifications-list"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><i class="fa-solid fa-paper-plane"></i> إرسال رسالة إدارية للعميل (تجربة الأدمن)</div>
-          <div class="input-group"><input type="text" id="admin-msg-title" placeholder="عنوان الرسالة (مثال: تنبيه صيانة)"></div>
-          <div class="input-group"><textarea id="admin-msg-body" placeholder="اكتب الرسالة اللي عايز العميل يشوفها في الإشعارات..."></textarea></div>
-          <button type="button" class="btn-primary" onclick="sendAdminNotification()">إرسال الإشعار للعميل</button>
-        </div>
-      </div>
-    </main>
-
-    <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
-      <button type="button" class="nav-btn" id="nav-usage" onclick="switchTab('usage')"><i class="fa-solid fa-rotate"></i><span>الاستهلاك</span></button>
-      <button type="button" class="nav-btn" id="nav-services" onclick="switchTab('services')"><i class="fa-solid fa-border-all"></i><span>الخدمات</span></button>
-      <button type="button" class="nav-btn" id="nav-account" onclick="switchTab('account')"><i class="fa-solid fa-user"></i><span>حسابي</span></button>
-    </nav>
+  <div class="player-bar">
+    <div id="playerLabel" style="font-size:13px;color:var(--gold);font-weight:700;">جاهز للتشغيل</div>
+    <button id="globalStopBtn">إيقاف</button>
   </div>
-
-  <!-- نافذة تفاصيل الخدمة -->
-  <div class="modal-backdrop" id="service-modal" onclick="if(event.target===this)closeServiceModal()">
-    <div class="modal-box">
-      <h3 id="modal-title" style="color:var(--gold);margin-bottom:8px;"></h3>
-      <p id="modal-desc" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
-      <div id="modal-extra"></div>
-      <button type="button" class="btn-primary" onclick="closeServiceModal()">إغلاق</button>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const REQUIRED_CODE = '3225';
-    const TOTAL_GB = 140;
-    const USERS_MAP = {
-      karim_2026: { name: 'كريم خالد', accountNo: '1032', phone: '01040077271', balance: 0, days: 18 },
-      test: { name: 'كريم تست', accountNo: '1032', phone: '01040077271', balance: 0, days: 0 }
-    };
-
-    function safeStorageGet(key) {
-      try { return localStorage.getItem(key); } catch (_) { return null; }
-    }
-    function safeStorageSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (_) {}
-    }
-    function safeStorageRemove(key) {
-      try { localStorage.removeItem(key); } catch (_) {}
-    }
-
-    let currentLang = safeStorageGet('qaysar_lang') || 'ar';
-    let internetActive = true;
-    let selectedWallet = { method: 'InstaPay', target: '010558115' };
-    let receiptFileName = 'لم يتم إرفاق صورة';
-    let currentAccount = { ...USERS_MAP.karim_2026 };
-    let notifications = [
-      { id: 1, title: 'مرحباً بك في القيصر دوت نت', body: 'تم تفعيل حسابك بنجاح، استمتع بمتابعة باقتك.', time: 'اليوم', read: false, tag: 'new' },
-      { id: 2, title: 'تنبيه استهلاك الباقة', body: 'باقتك عدّت 50% من سعة 140 GB.', time: 'منذ ساعة', read: false, tag: 'half' }
-    ];
-    try {
-      const savedNotifs = JSON.parse(safeStorageGet('qaysar_notifs') || 'null');
-      if (Array.isArray(savedNotifs) && savedNotifs.length) notifications = savedNotifs;
-    } catch (_) {}
-
-    let alertFlags = { halfSent: true, endedSent: false };
-
-    function saveNotifications() {
-      safeStorageSet('qaysar_notifs', JSON.stringify(notifications));
-      renderNotifications();
-    }
-
-    function pushNotification(title, body, tag = 'admin') {
-      const showExpiry = document.getElementById('notif-expiry-toggle')?.checked ?? true;
-      if ((tag === 'half' || tag === 'ended') && !showExpiry) return;
-      notifications.unshift({ id: Date.now(), title, body, time: 'الآن', read: false, tag });
-      saveNotifications();
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { new Notification(title, { body }); } catch (_) {}
-      }
-    }
-
-    function renderNotifications() {
-      const unread = notifications.filter(n => !n.read).length;
-      const badge = document.getElementById('notif-count');
-      const accCount = document.getElementById('acc-notif-count');
-      if (badge) badge.textContent = unread;
-      if (accCount) accCount.textContent = unread;
-      const list = document.getElementById('notifications-list');
-      if (!list) return;
-      list.innerHTML = notifications.map(n => `
-        <div class="notif-card ${n.read ? '' : 'unread'}" onclick="readNotif(${n.id})">
-          <strong>${n.title}</strong>
-          <p>${n.body}</p>
-          <small>${n.time} ${n.read ? '• مقروء' : '• جديد'}</small>
-        </div>
-      `).join('');
-    }
-
-    function readNotif(id) {
-      notifications = notifications.map(n => n.id === id ? { ...n, read: true } : n);
-      saveNotifications();
-    }
-
-    function markAllRead() {
-      notifications = notifications.map(n => ({ ...n, read: true }));
-      saveNotifications();
-    }
-
-    function sendAdminNotification() {
-      const title = document.getElementById('admin-msg-title').value.trim();
-      const body = document.getElementById('admin-msg-body').value.trim();
-      if (!title || !body) { alert('اكتب عنوان الرسالة ونصها أولاً'); return; }
-      pushNotification(title, body, 'admin');
-      document.getElementById('admin-msg-title').value = '';
-      document.getElementById('admin-msg-body').value = '';
-      alert('تم إرسال الإشعار للعميل.');
-    }
-
-    function simulateUsage(percent, days) {
-      const used = (TOTAL_GB * percent) / 100;
-      const remain = Math.max(0, TOTAL_GB - used);
-      document.getElementById('remain-gb').textContent = remain.toFixed(1);
-      document.getElementById('used-gb-text').textContent = used.toFixed(1) + ' GB';
-      document.getElementById('used-percent-label').textContent = `عدّت ${percent}% من الباقة`;
-      currentAccount.days = days;
-      renderAccount();
-      updateGauge(percent);
-
-      if (percent >= 50 && percent < 100 && !alertFlags.halfSent) {
-        alertFlags.halfSent = true;
-        pushNotification('تنبيه نصف الباقة', 'الباقة عدّت النص (50%+)، جهّز للتجديد قبل الانتهاء.', 'half');
-      }
-      if (percent >= 100 && !alertFlags.endedSent) {
-        alertFlags.endedSent = true;
-        pushNotification('انتهاء الباقة', 'الباقة خلصت بالكامل، جدّد الآن من الخدمات أو InstaPay.', 'ended');
-      }
-      switchTab('home');
-    }
-
-    function applyLang() {
-      const isAr = currentLang === 'ar';
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      const langCur = document.getElementById('lang-current');
-      const setLangSub = document.getElementById('settings-lang-sub');
-      if (langCur) langCur.textContent = isAr ? 'العربية <' : 'English >';
-      if (setLangSub) setLangSub.textContent = isAr ? 'العربية' : 'English';
-      safeStorageSet('qaysar_lang', currentLang);
-    }
-
-    function toggleLang() {
-      currentLang = currentLang === 'ar' ? 'en' : 'ar';
-      applyLang();
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle('theme-indigo');
-      const isIndigo = document.body.classList.contains('theme-indigo');
-      safeStorageSet('qaysar_theme', isIndigo ? 'indigo' : 'dark');
-      document.getElementById('settings-theme-sub').textContent = isIndigo ? 'Indigo Style' : 'Qaysar Dark';
-    }
-
-    function saveSettings() {
-      safeStorageSet('qaysar_notif_usage', document.getElementById('notif-usage-toggle').checked ? '1' : '0');
-      safeStorageSet('qaysar_notif_expiry', document.getElementById('notif-expiry-toggle').checked ? '1' : '0');
-    }
-
-    async function toggleBio(cb) {
-      if (cb.checked) {
-        if (window.PublicKeyCredential && navigator.credentials && window.isSecureContext) {
-          try {
-            const challenge = crypto.getRandomValues(new Uint8Array(16));
-            await navigator.credentials.create({
-              publicKey: {
-                challenge,
-                rp: { name: 'القيصر دوت نت' },
-                user: { id: new TextEncoder().encode(currentAccount.accountNo), name: currentAccount.name, displayName: currentAccount.name },
-                pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
-                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
-                timeout: 45000
-              }
-            });
-            safeStorageSet('qaysar_bio_enrolled', '1');
-            alert('تم تفعيل البصمة بنجاح.');
-          } catch (_) {
-            safeStorageSet('qaysar_bio_enrolled', 'local');
-            alert('تم تفعيل قفل البصمة محليًا.');
-          }
-        } else {
-          safeStorageSet('qaysar_bio_enrolled', 'local');
-          alert('تم تفعيل قفل البصمة محليًا.');
-        }
-      } else {
-        safeStorageRemove('qaysar_bio_enrolled');
-      }
-      const btn = document.getElementById('bio-login-btn');
-      if (btn) btn.style.display = safeStorageGet('qaysar_bio_enrolled') ? 'block' : 'none';
-    }
-
-    function loginWithBiometric() {
-      if (!safeStorageGet('qaysar_bio_enrolled')) { alert('فعّل البصمة أولاً من حسابي.'); return; }
-      login(true);
-    }
-
-    function syncAccountFromUser() {
-      const key = (document.getElementById('username-input')?.value || '').trim().toLowerCase();
-      if (USERS_MAP[key]) {
-        currentAccount = { ...USERS_MAP[key] };
-      } else {
-        const hash = Math.abs([...key].reduce((a, c) => a + c.charCodeAt(0), 0)) % 9000 + 1000;
-        currentAccount = { name: key || 'مشترك', accountNo: String(hash), phone: '01040077271', balance: 0, days: 18 };
-      }
-      renderAccount();
-      updatePaySummary();
-    }
-
-    function renderAccount() {
-      document.getElementById('acc-name').textContent = currentAccount.name;
-      document.getElementById('acc-phone').textContent = currentAccount.phone;
-      document.getElementById('acc-number').textContent = currentAccount.accountNo;
-      document.getElementById('acc-days').textContent = currentAccount.days;
-      document.getElementById('acc-balance').textContent = `رصيد الحساب: ${currentAccount.balance} جنيه`;
-      document.getElementById('acc-plan-line').textContent = `${currentAccount.phone} • سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه`;
-    }
-
-    function editPhone() {
-      const next = prompt('أدخل رقم الموبايل الجديد:', currentAccount.phone);
-      if (next && next.trim()) { currentAccount.phone = next.trim(); renderAccount(); }
-    }
-
-    function showError(msg) {
-      const box = document.getElementById('login-error');
-      box.textContent = msg;
-      box.style.display = 'block';
-    }
-
-    function updateGauge(usedPercent) {
-      const circle = document.getElementById('gauge-progress');
-      if (!circle) return;
-      const circumference = 2 * Math.PI * 80;
-      circle.style.strokeDashoffset = circumference - (Math.min(100, Math.max(0, usedPercent)) / 100) * circumference;
-    }
-
-    function login(fromSession = false) {
-      try {
-        const codeEl = document.getElementById('access-code-input');
-        const userEl = document.getElementById('username-input');
-        const passEl = document.getElementById('password-input');
-        const code = (codeEl?.value || '').trim();
-        const user = (userEl?.value || '').trim();
-        const pass = (passEl?.value || '').trim();
-
-        if (!fromSession) {
-          if (code !== REQUIRED_CODE) { showError('كود الدخول غير صحيح (المطلوب: 3225)'); return; }
-          if (!user || !pass) { showError('من فضلك أدخل اسم المستخدم وكلمة المرور'); return; }
-          safeStorageSet('qaysar_session', JSON.stringify({ code, user }));
-        }
-
-        const errBox = document.getElementById('login-error');
-        const loginScreen = document.getElementById('login-screen');
-        const appScreen = document.getElementById('app-screen');
-        if (errBox) errBox.style.display = 'none';
-        if (loginScreen) loginScreen.style.display = 'none';
-        if (appScreen) appScreen.style.display = 'block';
-
-        try { syncAccountFromUser(); } catch (_) {}
-        try { updateGauge(53); } catch (_) {}
-        try {
-          if (!fromSession) pushNotification('دخول جديد على الحساب', `تم تسجيل الدخول لحساب #${currentAccount.accountNo} (${user}).`, 'new');
-          renderNotifications();
-        } catch (_) {}
-        try { updatePaySummary(); } catch (_) {}
-      } catch (err) {
-        alert('تعذر فتح الواجهة: ' + (err?.message || err));
-      }
-    }
-
-    function logout() {
-      safeStorageRemove('qaysar_session');
-      document.getElementById('password-input').value = '';
-      document.getElementById('app-screen').style.display = 'none';
-      document.getElementById('login-screen').style.display = 'flex';
-      switchTab('home');
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.add('active');
-      const nav = document.getElementById('nav-' + tabName);
-      if (nav) nav.classList.add('active');
-    }
-
-    function toggleInternet() {
-      internetActive = !internetActive;
-      const badge = document.getElementById('status-badge');
-      const btn = document.getElementById('toggle-net-btn');
-      const text = document.getElementById('toggle-net-text');
-      const dot = document.getElementById('header-dot');
-      if (internetActive) {
-        badge.textContent = 'متصل ونشط'; badge.classList.remove('paused');
-        btn.className = 'action-btn toggle-off'; text.textContent = 'إيقاف الإنترنت مؤقتًا';
-        dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 10px var(--green)';
-      } else {
-        badge.textContent = 'متوقف مؤقتًا'; badge.classList.add('paused');
-        btn.className = 'action-btn toggle-on'; text.textContent = 'إعادة تشغيل الإنترنت';
-        dot.style.background = 'var(--red)'; dot.style.boxShadow = '0 0 10px var(--red)';
-      }
-    }
-
-    function openServiceAction(type) {
-      const modal = document.getElementById('service-modal');
-      const title = document.getElementById('modal-title');
-      const desc = document.getElementById('modal-desc');
-      const extra = document.getElementById('modal-extra');
-      extra.innerHTML = '';
-
-      if (type === 'renew' || type === 'extra' || type === 'change' || type === 'online') {
-        closeServiceModal();
-        document.getElementById('payment-box').scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      if (type === 'card') {
-        title.textContent = 'شحن كارت';
-        desc.textContent = 'أدخل كود الكارت لتفعيل الباقة أو إضافة الرصيد.';
-        extra.innerHTML = `<div class="input-group"><input type="text" id="modal-card-code" placeholder="كود الكارت"></div><button type="button" class="btn-primary" onclick="alert('تم إرسال الكود للتجربة');closeServiceModal();" style="margin-bottom:8px;">تفعيل</button>`;
-      } else if (type === 'calc') {
-        title.textContent = 'حاسبة الاستهلاك';
-        desc.textContent = 'متوسط الاستهلاك اليومي الحالي: 4.1 GB / يوم (يكفي 18 يوم).';
-      } else if (type === 'wifi') {
-        title.textContent = 'الواي فاي';
-        desc.textContent = 'الشبكة: القيصر دوت نت • IP: 10.5.50.24 • الحالة: متصلة.';
-      } else {
-        title.textContent = 'الفواتير وكشف الحساب';
-        desc.textContent = `حساب #${currentAccount.accountNo} • الرصيد الحالي: ${currentAccount.balance} جنيه • آخر دفع عبر InstaPay (010558115).`;
-      }
-      modal.style.display = 'flex';
-    }
-
-    function closeServiceModal() { document.getElementById('service-modal').style.display = 'none'; }
-
-    function selectWallet(el) {
-      document.querySelectorAll('.wallet-chip').forEach(btn => btn.classList.remove('active'));
-      el.classList.add('active');
-      selectedWallet = { method: el.dataset.method, target: el.dataset.target };
-      document.getElementById('pay-method-label').textContent = selectedWallet.method;
-      document.getElementById('pay-target-value').textContent = selectedWallet.target;
-      updatePaySummary();
-    }
-
-    function handleReceiptUpload(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      receiptFileName = file.name;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById('receipt-preview').src = e.target.result;
-        document.getElementById('receipt-filename').textContent = 'الملف: ' + file.name;
-        document.getElementById('upload-placeholder').style.display = 'none';
-        document.getElementById('upload-preview-wrap').style.display = 'block';
-        updatePaySummary();
+    (function () {
+      const SURAHS = [
+        [1,"الفاتحة"],[2,"البقرة"],[18,"الكهف"],[36,"يس"],[55,"الرحمن"],
+        [56,"الواقعة"],[67,"الملك"],[112,"الإخلاص"],[113,"الفلق"],[114,"الناس"]
+      ];
+      const FALLBACK_AYAHS = [
+        [1,"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","أبتدئ قراءة القرآن مستعينًا بالله."],
+        [2,"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الثناء الكامل على الله بصفاته ونعمه."],
+        [3,"الرَّحْمَٰنِ الرَّحِيمِ","ذو الرحمة الواسعة التي عمّت كل شيء."],
+        [4,"مَالِكِ يَوْمِ الدِّينِ","المتصرّف وحده في يوم الجزاء والحساب."],
+        [5,"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","نخصّك وحدك بالعبادة والاستعانة."],
+        [6,"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","وفّقنا وأرشدنا إلى الطريق المستقيم."],
+        [7,"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","طريق المنعم عليهم لا المغضوب عليهم ولا الضالين."]
+      ];
+      const MP3_SERVERS = {
+        Alafasy_128kbps: "https://server8.mp3quran.net/afs/",
+        Husary_Mujawwad_128kbps: "https://server13.mp3quran.net/husr/",
+        Minshawi_Murattal_128kbps: "https://server10.mp3quran.net/minsh/",
+        Abdul_Basit_Murattal_192kbps: "https://server7.mp3quran.net/basit/",
+        Sudais_128kbps: "https://server11.mp3quran.net/sds/"
       };
-      reader.readAsDataURL(file);
-    }
 
-    function updatePaySummary() {
-      const pkg = document.getElementById('package-select')?.value || 'سوبر 140 جيجابايت';
-      const user = document.getElementById('username-input')?.value.trim() || 'مشترك';
-      const senderName = document.getElementById('sender-name')?.value.trim() || 'غير محدد';
-      const senderPhone = document.getElementById('sender-phone')?.value.trim() || 'غير محدد';
-      const waNumber = selectedWallet.target.startsWith('01032447101') ? '201032447101' : '201030434299';
-      const msg = encodeURIComponent(
-        `مرحباً القيصر دوت نت\nتأكيد دفع اشتراك:\n- رقم الحساب: #${currentAccount.accountNo}\n- يوزر الحساب: ${user}\n- اسم المحوِّل: ${senderName}\n- الرقم المحوَّل منه: ${senderPhone}\n- الباقة: ${pkg}\n- الوسيلة: ${selectedWallet.method}\n- الجهة: ${selectedWallet.target}\n- صورة الإيصال: ${receiptFileName}`
-      );
-      const btn = document.getElementById('pay-whatsapp-btn');
-      if (btn) btn.href = `https://wa.me/${waNumber}?text=${msg}`;
-    }
+      const ayahAudio = new Audio();
+      const radioAudio = new Audio();
+      let currentSurah = 1, currentAyahs = [], teacherMode = true, showAllTafsir = false;
+      let tasbeeh = Number(localStorage.getItem("tasbeeh") || 0), sleepTimer = null;
 
-    function validateAndSendPayment() {
-      const senderName = document.getElementById('sender-name')?.value.trim();
-      const senderPhone = document.getElementById('sender-phone')?.value.trim();
-      if (!senderName) { alert('من فضلك اكتب اسم المحوِّل (مثال: كريم خالد)'); return false; }
-      if (!senderPhone) { alert('من فضلك اكتب الرقم اللي حوّلت منه'); return false; }
-      updatePaySummary();
-      return true;
-    }
+      const $ = id => document.getElementById(id);
+      const pad3 = n => String(n).padStart(3, "0");
+      const toast = msg => {
+        const el = $("toast"); el.textContent = msg; el.classList.add("show");
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      };
 
-    document.addEventListener('DOMContentLoaded', () => {
-      applyLang();
-      if (safeStorageGet('qaysar_theme') === 'indigo') {
-        document.body.classList.add('theme-indigo');
-        document.getElementById('settings-theme-sub').textContent = 'Indigo Style';
+      // تعبئة القوائم فورًا
+      SURAHS.forEach(([num, name]) => {
+        $("surahSelect").add(new Option(`${num}. ${name}`, num));
+        $("radioSurahSelect").add(new Option(`${num}. ${name}`, num));
+      });
+
+      // التبويبات
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+          btn.classList.add("active");
+          $("tab-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      function fetchWithTimeout(url, ms = 6000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(t));
       }
-      const bioEnrolled = !!safeStorageGet('qaysar_bio_enrolled');
-      document.getElementById('bio-toggle').checked = bioEnrolled;
-      document.getElementById('bio-login-btn').style.display = bioEnrolled ? 'block' : 'none';
-      document.getElementById('notif-usage-toggle').checked = safeStorageGet('qaysar_notif_usage') !== '0';
-      document.getElementById('notif-expiry-toggle').checked = safeStorageGet('qaysar_notif_expiry') !== '0';
 
-      syncAccountFromUser();
-      renderNotifications();
-      const saved = safeStorageGet('qaysar_session');
-      if (saved) {
+      function renderAyahs(list) {
+        currentAyahs = list;
+        $("ayahsList").innerHTML = list.map(a => {
+          const words = a.text.trim().split(/\s+/).map((w, i) =>
+            `<span class="word" data-ayah="${a.n}" data-idx="${i}">${w}</span>`
+          ).join(" ");
+          return `
+            <div class="card">
+              <div class="controls" style="justify-content:space-between;">
+                <strong style="color:var(--gold);">آية ${a.n}</strong>
+                <div>
+                  <button data-play="${a.n}">تشغيل</button>
+                  <button data-taf="${a.n}">التفسير الميسر</button>
+                </div>
+              </div>
+              <div class="ayah-text">${words}</div>
+              <div class="tafsir-box ${showAllTafsir ? "open" : ""}" id="taf-${a.n}">${a.t}</div>
+            </div>
+          `;
+        }).join("");
+
+        $("ayahsList").querySelectorAll("[data-play]").forEach(b =>
+          b.addEventListener("click", () => playAyah(Number(b.dataset.play)))
+        );
+        $("ayahsList").querySelectorAll("[data-taf]").forEach(b =>
+          b.addEventListener("click", () => $("taf-" + b.dataset.taf)?.classList.toggle("open"))
+        );
+        $("ayahsList").querySelectorAll(".word").forEach(w =>
+          w.addEventListener("click", () => {
+            if (teacherMode) {
+              playAyah(Number(w.dataset.ayah));
+              toast(`وضع المعلّم: آية ${w.dataset.ayah}`);
+            }
+          })
+        );
+      }
+
+      async function loadSurah(num) {
+        currentSurah = Number(num) || 1;
+        $("mushafStatus").textContent = "جاري التحميل...";
         try {
-          const parsed = JSON.parse(saved);
-          if (parsed.code === REQUIRED_CODE && parsed.user) {
-            document.getElementById('username-input').value = parsed.user;
-            login(true);
-          }
-        } catch (_) {}
+          const [qRes, tRes] = await Promise.all([
+            fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${currentSurah}/quran-uthmani`),
+            fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${currentSurah}/ar.muyassar`)
+          ]);
+          const q = await qRes.json(), t = await tRes.json();
+          const tMap = Object.fromEntries((t.data.ayahs || []).map(x => [x.numberInSurah, x.text]));
+          const list = (q.data.ayahs || []).map(x => ({ n: x.numberInSurah, text: x.text, t: tMap[x.numberInSurah] || "" }));
+          renderAyahs(list);
+          $("mushafStatus").textContent = `سورة ${q.data.name} — مصدر مجاني`;
+        } catch (_) {
+          renderAyahs(FALLBACK_AYAHS.map(([n, text, t]) => ({ n, text, t })));
+          $("mushafStatus").textContent = "وضع احتياطي (تعذر الوصول للـ API حاليًا)";
+        }
       }
-    });
+
+      function playAyah(n) {
+        radioAudio.pause();
+        const reciter = $("globalReciter").value;
+        ayahAudio.src = `https://everyayah.com/data/${reciter}/${pad3(currentSurah)}${pad3(n)}.mp3`;
+        ayahAudio.play().then(() => {
+          $("playerLabel").textContent = `مصحف: سورة ${currentSurah} — آية ${n}`;
+        }).catch(() => toast("تعذر تشغيل صوت الآية"));
+      }
+
+      $("surahSelect").addEventListener("change", e => loadSurah(e.target.value));
+      $("toggleAllTafsir").addEventListener("click", () => {
+        showAllTafsir = !showAllTafsir;
+        renderAyahs(currentAyahs);
+      });
+      $("toggleTeacher").addEventListener("click", () => {
+        teacherMode = !teacherMode;
+        $("toggleTeacher").textContent = teacherMode ? "وضع المعلّم: مفعل" : "وضع المعلّم: متوقف";
+      });
+
+      $("radioPlayBtn").addEventListener("click", () => {
+        ayahAudio.pause();
+        const s = Number($("radioSurahSelect").value) || 1;
+        const base = MP3_SERVERS[$("globalReciter").value] || MP3_SERVERS.Alafasy_128kbps;
+        radioAudio.src = `${base}${pad3(s)}.mp3`;
+        radioAudio.play().then(() => {
+          $("radioStatus").textContent = `يعمل الآن: سورة ${s}`;
+          $("playerLabel").textContent = `صوت بس: سورة ${s}`;
+        }).catch(() => toast("تعذر تشغيل السورة"));
+      });
+
+      $("tasbeehCount").textContent = tasbeeh;
+      $("tasbeehTapBtn").addEventListener("click", () => {
+        tasbeeh++; localStorage.setItem("tasbeeh", String(tasbeeh));
+        $("tasbeehCount").textContent = tasbeeh;
+      });
+      $("tasbeehResetBtn").addEventListener("click", () => {
+        tasbeeh = 0; localStorage.setItem("tasbeeh", "0"); $("tasbeehCount").textContent = 0;
+      });
+
+      $("adhkarList").innerHTML = [
+        ["سيد الاستغفار", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك..."],
+        ["أذكار النوم", "باسمك ربي وضعت جنبي وبك أرفعه."]
+      ].map(([h, p]) => `<div class="card"><h3 style="color:var(--gold);margin-bottom:6px;">${h}</h3><p style="line-height:1.8;">${p}</p></div>`).join("");
+
+      $("storiesList").innerHTML = [
+        ["أصحاب الكهف", "فتية آمنوا بربهم فحفظهم الله في الكهف سنين عددًا."],
+        ["صبر أيوب", "ابتُلي فصبر واحتسب فكشف الله ضره."]
+      ].map(([h, p]) => `<div class="card"><h3 style="color:var(--gold);margin-bottom:6px;">${h}</h3><p style="line-height:1.8;">${p}</p></div>`).join("");
+
+      $("startSleepBtn").addEventListener("click", () => {
+        let sec = Number($("sleepMinutes").value) * 60;
+        clearInterval(sleepTimer);
+        sleepTimer = setInterval(() => {
+          sec--;
+          $("sleepCountdown").textContent = `متبقي: ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+          if (sec <= 0) { ayahAudio.pause(); radioAudio.pause(); clearInterval(sleepTimer); $("sleepCountdown").textContent = "تم الإيقاف"; }
+        }, 1000);
+        toast("بدأ وضع النوم");
+      });
+
+      $("globalStopBtn").addEventListener("click", () => {
+        ayahAudio.pause(); radioAudio.pause(); clearInterval(sleepTimer);
+        $("playerLabel").textContent = "متوقف";
+      });
+
+      loadSurah(1);
+    })();
   </script>
 </body>
 </html>
