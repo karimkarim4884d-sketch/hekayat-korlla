@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مصحف المعلّم — بوابة شاملة</title>
+  <title>مصحف المعلّم — أوفلاين وتقليب تلقائي</title>
   <style>
     :root {
       --bg: #080c12; --surface: #0f1622; --surface-2: #162032;
       --border: rgba(212,175,55,0.28); --gold: #d4af37; --gold-soft: rgba(212,175,55,0.15);
       --cyan: #22d3ee; --cyan-soft: rgba(34,211,238,0.15); --text: #eef2f7; --muted: #9aa7b8;
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 92px;
+      background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px;
     }
     .topbar {
       position: sticky; top: 0; z-index: 20; background: #0b1019;
@@ -22,6 +23,10 @@
     }
     .brand h1 { font-size: 16px; color: var(--gold); }
     .brand p { font-size: 11px; color: var(--muted); }
+    .net-pill {
+      font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--cyan);
+    }
     .nav-tabs {
       display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px;
       background: var(--surface); border-bottom: 1px solid rgba(255,255,255,0.07);
@@ -38,6 +43,7 @@
       background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px; padding: 16px; margin-bottom: 12px;
     }
+    .card.playing { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(212,175,55,0.25); }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     select, button {
       border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2);
@@ -45,6 +51,7 @@
     }
     button.gold { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 700; }
     button.cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+    button.active-toggle { outline: 2px solid var(--ok); color: #bbf7d0; }
     .ayah-text { font-size: 26px; line-height: 2; text-align: right; margin: 10px 0; }
     .word { display: inline-block; padding: 0 3px; border-radius: 6px; cursor: pointer; }
     .word:hover { background: var(--gold-soft); color: #fde68a; }
@@ -62,7 +69,7 @@
     .player-bar {
       position: fixed; bottom: 0; left: 0; right: 0; background: #0d1420;
       border-top: 1px solid var(--border); padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .toast {
       position: fixed; top: 112px; left: 50%; transform: translateX(-50%);
@@ -76,15 +83,23 @@
   <header class="topbar">
     <div class="brand">
       <h1>مصحف المعلّم</h1>
-      <p>مصحف • صوت بس • سبحة • أذكار • قصص • وضع النوم</p>
+      <p>تقليب تلقائي • شيوخ متعددة • وضع أوفلاين</p>
     </div>
-    <select id="globalReciter">
-      <option value="Alafasy_128kbps">مشاري العفاسي</option>
-      <option value="Husary_Mujawwad_128kbps">محمود خليل الحصري</option>
-      <option value="Minshawi_Murattal_128kbps">محمد صديق المنشاوي</option>
-      <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option>
-      <option value="Sudais_128kbps">عبد الرحمن السديس</option>
-    </select>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="net-pill" id="netStatus">جاري الفحص...</span>
+      <select id="globalReciter" aria-label="اختيار الشيخ">
+        <option value="Yasser_Ad-Dossary_128kbps" data-mp3="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+        <option value="Al_Qahtani_192kbps" data-mp3="https://server10.mp3quran.net/qht/">ياسر القحطاني</option>
+        <option value="Maher_AlMuaiqly_128kbps" data-mp3="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+        <option value="Fares_Abbad_64kbps" data-mp3="https://server8.mp3quran.net/frs_a/">فارس عباد</option>
+        <option value="Nasser_Alqatami_128kbps" data-mp3="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
+        <option value="Alafasy_128kbps" data-mp3="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
+        <option value="Husary_Mujawwad_128kbps" data-mp3="https://server13.mp3quran.net/husr/">محمود خليل الحصري</option>
+        <option value="Minshawi_Murattal_128kbps" data-mp3="https://server10.mp3quran.net/minsh/">محمد صديق المنشاوي</option>
+        <option value="Abdul_Basit_Murattal_192kbps" data-mp3="https://server7.mp3quran.net/basit/">عبد الباسط عبد الصمد</option>
+        <option value="Sudais_128kbps" data-mp3="https://server11.mp3quran.net/sds/">عبد الرحمن السديس</option>
+      </select>
+    </div>
   </header>
 
   <nav class="nav-tabs" id="navTabs">
@@ -101,7 +116,9 @@
       <div class="card">
         <div class="controls">
           <select id="surahSelect"></select>
-          <button class="gold" id="toggleAllTafsir">إظهار التفسير الميسر</button>
+          <button class="gold active-toggle" id="autoFlipBtn">تقليب تلقائي: مفعل</button>
+          <button class="cyan" id="downloadSurahBtn">حفظ السورة أوفلاين</button>
+          <button class="gold" id="toggleAllTafsir">إظهار التفسير</button>
           <button class="cyan" id="toggleTeacher">وضع المعلّم: مفعل</button>
         </div>
         <div id="mushafStatus" style="font-size:12.5px;color:var(--muted);">جاري التحميل...</div>
@@ -111,10 +128,11 @@
 
     <section class="section" id="tab-audioOnly">
       <div class="card">
-        <h2 style="color:var(--gold);margin-bottom:8px;">صوت بس (تشغيل مستمر)</h2>
+        <h2 style="color:var(--gold);margin-bottom:8px;">صوت بس (تشغيل وتقليب تلقائي)</h2>
         <div class="controls">
           <select id="radioSurahSelect"></select>
           <button class="gold" id="radioPlayBtn">تشغيل السورة كاملة</button>
+          <button class="cyan active-toggle" id="radioAutoNextBtn">الانتقال للسورة التالية: مفعل</button>
         </div>
         <div id="radioStatus" style="font-size:13px;color:var(--cyan);">جاهز</div>
       </div>
@@ -128,13 +146,8 @@
       </div>
     </section>
 
-    <section class="section" id="tab-adhkar">
-      <div id="adhkarList"></div>
-    </section>
-
-    <section class="section" id="tab-stories">
-      <div id="storiesList"></div>
-    </section>
+    <section class="section" id="tab-adhkar"><div id="adhkarList"></div></section>
+    <section class="section" id="tab-stories"><div id="storiesList"></div></section>
 
     <section class="section" id="tab-sleep">
       <div class="card">
@@ -154,15 +167,19 @@
 
   <div class="player-bar">
     <div id="playerLabel" style="font-size:13px;color:var(--gold);font-weight:700;">جاهز للتشغيل</div>
-    <button id="globalStopBtn">إيقاف</button>
+    <div style="display:flex;gap:8px;">
+      <button id="prevAyahBtn">السابقة</button>
+      <button id="nextAyahBtn">التالية</button>
+      <button id="globalStopBtn">إيقاف</button>
+    </div>
   </div>
   <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       const SURAHS = [
-        [1,"الفاتحة"],[2,"البقرة"],[18,"الكهف"],[36,"يس"],[55,"الرحمن"],
-        [56,"الواقعة"],[67,"الملك"],[112,"الإخلاص"],[113,"الفلق"],[114,"الناس"]
+        [1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[18,"الكهف",110],[36,"يس",83],
+        [55,"الرحمن",78],[56,"الواقعة",96],[67,"الملك",30],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]
       ];
       const FALLBACK_AYAHS = [
         [1,"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","أبتدئ قراءة القرآن مستعينًا بالله."],
@@ -173,33 +190,60 @@
         [6,"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","وفّقنا وأرشدنا إلى الطريق المستقيم."],
         [7,"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","طريق المنعم عليهم لا المغضوب عليهم ولا الضالين."]
       ];
-      const MP3_SERVERS = {
-        Alafasy_128kbps: "https://server8.mp3quran.net/afs/",
-        Husary_Mujawwad_128kbps: "https://server13.mp3quran.net/husr/",
-        Minshawi_Murattal_128kbps: "https://server10.mp3quran.net/minsh/",
-        Abdul_Basit_Murattal_192kbps: "https://server7.mp3quran.net/basit/",
-        Sudais_128kbps: "https://server11.mp3quran.net/sds/"
-      };
 
       const ayahAudio = new Audio();
       const radioAudio = new Audio();
-      let currentSurah = 1, currentAyahs = [], teacherMode = true, showAllTafsir = false;
+      let currentSurah = 1, currentAyah = 1, currentAyahs = [];
+      let autoFlip = true, radioAutoNext = true, teacherMode = true, showAllTafsir = false;
+      let mode = "ayah"; // "ayah" | "radio"
       let tasbeeh = Number(localStorage.getItem("tasbeeh") || 0), sleepTimer = null;
 
       const $ = id => document.getElementById(id);
       const pad3 = n => String(n).padStart(3, "0");
       const toast = msg => {
         const el = $("toast"); el.textContent = msg; el.classList.add("show");
-        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+        clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2400);
       };
 
-      // تعبئة القوائم فورًا
+      function updateNetStatus() {
+        const online = navigator.onLine;
+        $("netStatus").textContent = online ? "متصل (يدعم الأوفلاين)" : "بدون نت (وضع أوفلاين)";
+        $("netStatus").style.color = online ? "var(--cyan)" : "#86efac";
+      }
+      window.addEventListener("online", updateNetStatus);
+      window.addEventListener("offline", updateNetStatus);
+      updateNetStatus();
+
+      // Service Worker مدمج للأوفلاين عند الاستضافة على HTTP/HTTPS
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE = "mushaf-offline-v1";
+          self.addEventListener("install", e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
+            self.skipWaiting();
+          });
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(
+              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                if (res && res.status === 200 && res.type !== "opaque") {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy));
+                }
+                return res;
+              }).catch(() => cached))
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+      }
+
       SURAHS.forEach(([num, name]) => {
         $("surahSelect").add(new Option(`${num}. ${name}`, num));
         $("radioSurahSelect").add(new Option(`${num}. ${name}`, num));
       });
 
-      // التبويبات
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -215,6 +259,15 @@
         return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(t));
       }
 
+      function highlightCard(n) {
+        document.querySelectorAll("#ayahsList .card").forEach(c => c.classList.remove("playing"));
+        const target = document.getElementById("ayah-card-" + n);
+        if (target) {
+          target.classList.add("playing");
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
       function renderAyahs(list) {
         currentAyahs = list;
         $("ayahsList").innerHTML = list.map(a => {
@@ -222,7 +275,7 @@
             `<span class="word" data-ayah="${a.n}" data-idx="${i}">${w}</span>`
           ).join(" ");
           return `
-            <div class="card">
+            <div class="card ${a.n === currentAyah && mode === "ayah" ? "playing" : ""}" id="ayah-card-${a.n}">
               <div class="controls" style="justify-content:space-between;">
                 <strong style="color:var(--gold);">آية ${a.n}</strong>
                 <div>
@@ -254,7 +307,18 @@
 
       async function loadSurah(num) {
         currentSurah = Number(num) || 1;
-        $("mushafStatus").textContent = "جاري التحميل...";
+        currentAyah = 1;
+        const cacheKey = `surah_bundle_${currentSurah}`;
+        const saved = localStorage.getItem(cacheKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          renderAyahs(parsed);
+          $("mushafStatus").textContent = `سورة ${currentSurah} — محفوظة أوفلاين`;
+        } else {
+          $("mushafStatus").textContent = "جاري التحميل...";
+        }
+
+        if (!navigator.onLine) return;
         try {
           const [qRes, tRes] = await Promise.all([
             fetchWithTimeout(`https://api.alquran.cloud/v1/surah/${currentSurah}/quran-uthmani`),
@@ -263,48 +327,122 @@
           const q = await qRes.json(), t = await tRes.json();
           const tMap = Object.fromEntries((t.data.ayahs || []).map(x => [x.numberInSurah, x.text]));
           const list = (q.data.ayahs || []).map(x => ({ n: x.numberInSurah, text: x.text, t: tMap[x.numberInSurah] || "" }));
+          localStorage.setItem(cacheKey, JSON.stringify(list));
           renderAyahs(list);
-          $("mushafStatus").textContent = `سورة ${q.data.name} — مصدر مجاني`;
+          $("mushafStatus").textContent = `سورة ${q.data.name} — جاهزة ومخزنة للأوفلاين`;
         } catch (_) {
-          renderAyahs(FALLBACK_AYAHS.map(([n, text, t]) => ({ n, text, t })));
-          $("mushafStatus").textContent = "وضع احتياطي (تعذر الوصول للـ API حاليًا)";
+          if (!saved) {
+            renderAyahs(FALLBACK_AYAHS.map(([n, text, t]) => ({ n, text, t })));
+            $("mushafStatus").textContent = "وضع احتياطي (سورة الفاتحة)";
+          }
         }
       }
 
-      function playAyah(n) {
-        radioAudio.pause();
-        const reciter = $("globalReciter").value;
-        ayahAudio.src = `https://everyayah.com/data/${reciter}/${pad3(currentSurah)}${pad3(n)}.mp3`;
-        ayahAudio.play().then(() => {
-          $("playerLabel").textContent = `مصحف: سورة ${currentSurah} — آية ${n}`;
-        }).catch(() => toast("تعذر تشغيل صوت الآية"));
+      async function getAudioSrcWithCache(url) {
+        if ("caches" in window) {
+          const cache = await caches.open("quran-audio-v1");
+          const hit = await cache.match(url);
+          if (hit) {
+            const blob = await hit.blob();
+            return URL.createObjectURL(blob);
+          }
+          if (navigator.onLine) {
+            fetch(url).then(r => { if (r.ok) cache.put(url, r.clone()); }).catch(() => {});
+          }
+        }
+        return url;
       }
 
-      $("surahSelect").addEventListener("change", e => loadSurah(e.target.value));
-      $("toggleAllTafsir").addEventListener("click", () => {
-        showAllTafsir = !showAllTafsir;
-        renderAyahs(currentAyahs);
+      async function playAyah(n) {
+        mode = "ayah";
+        radioAudio.pause();
+        currentAyah = Math.min(Math.max(1, n), currentAyahs.length || 1);
+        const reciter = $("globalReciter").value;
+        const url = `https://everyayah.com/data/${reciter}/${pad3(currentSurah)}${pad3(currentAyah)}.mp3`;
+        ayahAudio.src = await getAudioSrcWithCache(url);
+        highlightCard(currentAyah);
+        ayahAudio.play().then(() => {
+          const name = $("globalReciter").selectedOptions[0].text;
+          $("playerLabel").textContent = `${name} • سورة ${currentSurah} — آية ${currentAyah}`;
+        }).catch(() => toast("تعذر تشغيل الصوت (تأكد من الاتصال أو حفظ السورة)"));
+      }
+
+      ayahAudio.addEventListener("ended", () => {
+        if (mode === "ayah" && autoFlip) {
+          if (currentAyah < currentAyahs.length) {
+            playAyah(currentAyah + 1);
+          } else {
+            const idx = SURAHS.findIndex(([n]) => n === currentSurah);
+            const nextSurah = SURAHS[(idx + 1) % SURAHS.length][0];
+            $("surahSelect").value = nextSurah;
+            loadSurah(nextSurah).then(() => playAyah(1));
+          }
+        }
       });
+
+      $("downloadSurahBtn").addEventListener("click", async () => {
+        const reciter = $("globalReciter").value;
+        const total = Math.min(currentAyahs.length, 15);
+        toast(`جاري حفظ أول ${total} آيات ونص السورة...`);
+        if ("caches" in window && navigator.onLine) {
+          const cache = await caches.open("quran-audio-v1");
+          for (let i = 1; i <= total; i++) {
+            const url = `https://everyayah.com/data/${reciter}/${pad3(currentSurah)}${pad3(i)}.mp3`;
+            fetch(url).then(r => { if (r.ok) cache.put(url, r); }).catch(() => {});
+          }
+        }
+        localStorage.setItem(`surah_bundle_${currentSurah}`, JSON.stringify(currentAyahs));
+        $("mushafStatus").textContent = `تم حفظ سورة ${currentSurah} للأوفلاين`;
+      });
+
+      $("autoFlipBtn").addEventListener("click", () => {
+        autoFlip = !autoFlip;
+        $("autoFlipBtn").classList.toggle("active-toggle", autoFlip);
+        $("autoFlipBtn").textContent = `تقليب تلقائي: ${autoFlip ? "مفعل" : "متوقف"}`;
+      });
+
+      $("prevAyahBtn").addEventListener("click", () => playAyah(currentAyah - 1));
+      $("nextAyahBtn").addEventListener("click", () => playAyah(currentAyah + 1));
+      $("surahSelect").addEventListener("change", e => loadSurah(e.target.value));
+      $("toggleAllTafsir").addEventListener("click", () => { showAllTafsir = !showAllTafsir; renderAyahs(currentAyahs); });
       $("toggleTeacher").addEventListener("click", () => {
         teacherMode = !teacherMode;
         $("toggleTeacher").textContent = teacherMode ? "وضع المعلّم: مفعل" : "وضع المعلّم: متوقف";
       });
 
-      $("radioPlayBtn").addEventListener("click", () => {
+      async function playRadioSurah(surahNum) {
+        mode = "radio";
         ayahAudio.pause();
-        const s = Number($("radioSurahSelect").value) || 1;
-        const base = MP3_SERVERS[$("globalReciter").value] || MP3_SERVERS.Alafasy_128kbps;
-        radioAudio.src = `${base}${pad3(s)}.mp3`;
+        const opt = $("globalReciter").selectedOptions[0];
+        const base = opt.dataset.mp3 || "https://server11.mp3quran.net/yasser/";
+        const url = `${base}${pad3(surahNum)}.mp3`;
+        radioAudio.src = await getAudioSrcWithCache(url);
         radioAudio.play().then(() => {
-          $("radioStatus").textContent = `يعمل الآن: سورة ${s}`;
-          $("playerLabel").textContent = `صوت بس: سورة ${s}`;
-        }).catch(() => toast("تعذر تشغيل السورة"));
+          $("radioStatus").textContent = `يعمل الآن: ${opt.text} — سورة ${surahNum}`;
+          $("playerLabel").textContent = `صوت بس: ${opt.text} • سورة ${surahNum}`;
+        }).catch(() => toast("تعذر تشغيل السورة كاملة"));
+      }
+
+      $("radioPlayBtn").addEventListener("click", () => playRadioSurah(Number($("radioSurahSelect").value) || 1));
+      $("radioAutoNextBtn").addEventListener("click", () => {
+        radioAutoNext = !radioAutoNext;
+        $("radioAutoNextBtn").classList.toggle("active-toggle", radioAutoNext);
+        $("radioAutoNextBtn").textContent = `الانتقال للسورة التالية: ${radioAutoNext ? "مفعل" : "متوقف"}`;
+      });
+
+      radioAudio.addEventListener("ended", () => {
+        if (mode === "radio" && radioAutoNext) {
+          const cur = Number($("radioSurahSelect").value) || 1;
+          const idx = SURAHS.findIndex(([n]) => n === cur);
+          const next = SURAHS[(idx + 1) % SURAHS.length][0];
+          $("radioSurahSelect").value = next;
+          playRadioSurah(next);
+        }
       });
 
       $("tasbeehCount").textContent = tasbeeh;
       $("tasbeehTapBtn").addEventListener("click", () => {
-        tasbeeh++; localStorage.setItem("tasbeeh", String(tasbeeh));
-        $("tasbeehCount").textContent = tasbeeh;
+        tasbeeh++; localStorage.setItem("tasbeeh", String(tasbeeh)); $("tasbeehCount").textContent = tasbeeh;
       });
       $("tasbeehResetBtn").addEventListener("click", () => {
         tasbeeh = 0; localStorage.setItem("tasbeeh", "0"); $("tasbeehCount").textContent = 0;
@@ -322,13 +460,14 @@
 
       $("startSleepBtn").addEventListener("click", () => {
         let sec = Number($("sleepMinutes").value) * 60;
+        playRadioSurah(67);
         clearInterval(sleepTimer);
         sleepTimer = setInterval(() => {
           sec--;
           $("sleepCountdown").textContent = `متبقي: ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
           if (sec <= 0) { ayahAudio.pause(); radioAudio.pause(); clearInterval(sleepTimer); $("sleepCountdown").textContent = "تم الإيقاف"; }
         }, 1000);
-        toast("بدأ وضع النوم");
+        toast("بدأ وضع النوم مع التقليب التلقائي");
       });
 
       $("globalStopBtn").addEventListener("click", () => {
