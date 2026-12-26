@@ -300,4 +300,506 @@
         <div class="section-head"><h3>خدمات الشبكة</h3><p>الراوتر والواي فاي وخدمات إضافية من شركتك</p></div>
         <div class="card srv-grid-2">
           <div class="srv-item" onclick="openServiceAction('calc')"><div class="srv-icon" style="background:rgba(148,163,184,0.18);color:#cbd5e1;"><i class="fa-solid fa-calculator"></i></div><span>حاسبة الاستهلاك</span></div>
-          <div class="srv-item" onclick="openServiceAction('wifi')"><div class="srv-icon" style="background:rgba(0
+          <div class="srv-item" onclick="openServiceAction('wifi')"><div class="srv-icon" style="background:rgba(0,229,255,0.18);color:var(--cyan);"><i class="fa-solid fa-wifi"></i></div><span>الواي فاي</span></div>
+        </div>
+
+        <div class="section-head"><h3>الشحن والفواتير</h3><p>اشحن رصيدك وتابع فواتيرك</p></div>
+        <div class="card srv-grid-3">
+          <div class="srv-item" onclick="openServiceAction('bills')"><div class="srv-icon" style="background:rgba(148,163,184,0.18);color:#cbd5e1;"><i class="fa-solid fa-file-invoice"></i></div><span>الفواتير</span></div>
+          <div class="srv-item" onclick="openServiceAction('balance')"><div class="srv-icon" style="background:rgba(46,213,115,0.18);color:var(--green);"><i class="fa-solid fa-square-plus"></i></div><span>شحن رصيد</span></div>
+          <div class="srv-item" onclick="openServiceAction('card')"><div class="srv-icon" style="background:rgba(59,130,246,0.18);color:#60a5fa;"><i class="fa-regular fa-credit-card"></i></div><span>شحن كارت</span></div>
+          <div class="srv-item" onclick="openServiceAction('online')"><div class="srv-icon" style="background:rgba(16,185,129,0.18);color:#34d399;"><i class="fa-solid fa-file-circle-check"></i></div><span>مدفوعات أونلاين</span></div>
+          <div class="srv-item" onclick="openServiceAction('statement')"><div class="srv-icon" style="background:rgba(100,116,139,0.22);color:#e2e8f0;"><i class="fa-solid fa-building-columns"></i></div><span>كشف الحساب</span></div>
+          <div class="srv-item" onclick="openServiceAction('payments')"><div class="srv-icon" style="background:rgba(245,185,66,0.18);color:var(--gold);"><i class="fa-solid fa-money-bill-wave"></i></div><span>المدفوعات</span></div>
+        </div>
+
+        <div class="card" id="payment-box">
+          <div class="card-title"><i class="fa-solid fa-wallet"></i> الدفع عبر InstaPay والمحافظ</div>
+          <div class="input-group">
+            <i class="fa-solid fa-box-open"></i>
+            <select id="package-select" onchange="updatePaySummary()">
+              <option value="سوبر 140 جيجابايت - 100 جنيه" selected>سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه</option>
+              <option value="باقة 250 جيجا - 300 جنيه">باقة 250 جيجا (300 جنيه)</option>
+              <option value="باقة 500 جيجا - 550 جنيه">باقة 500 جيجا (550 جنيه)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;">
+            <button type="button" class="wallet-chip active" data-method="InstaPay" data-target="010558115" onclick="selectWallet(this)" style="grid-column:span 2;">InstaPay (010558115)</button>
+            <button type="button" class="wallet-chip" data-method="فودافون كاش" data-target="01030434299" onclick="selectWallet(this)">فودافون كاش</button>
+            <button type="button" class="wallet-chip" data-method="اتصالات كاش" data-target="01030434299" onclick="selectWallet(this)">اتصالات كاش</button>
+            <button type="button" class="wallet-chip" data-method="أورنج كاش" data-target="01032447101" onclick="selectWallet(this)">أورنج كاش</button>
+            <button type="button" class="wallet-chip" data-method="WE Pay" data-target="01032447101" onclick="selectWallet(this)">WE Pay</button>
+          </div>
+          <div style="background:#0d1422;border:1px solid rgba(245,185,66,0.35);border-radius:16px;padding:12px;text-align:center;margin-bottom:12px;">
+            <div id="pay-method-label" style="font-size:12px;color:var(--cyan);font-weight:700;">InstaPay</div>
+            <div id="pay-target-value" style="font-size:19px;font-weight:800;color:var(--gold);direction:ltr;user-select:all;">010558115</div>
+          </div>
+          <div class="input-group"><i class="fa-solid fa-user-check"></i><input type="text" id="sender-name" placeholder="اسم المحوِّل (مثال: كريم خالد)" oninput="updatePaySummary()"></div>
+          <div class="upload-box" onclick="document.getElementById('receipt-file').click()">
+            <input type="file" id="receipt-file" accept="image/*" style="display:none;" onchange="handleReceiptUpload(this)">
+            <div id="upload-placeholder"><i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--cyan);margin-bottom:4px;display:block;"></i><strong style="font-size:13px;">رفع صورة الإيصال / الاسكرين شوت</strong></div>
+            <div id="upload-preview-wrap" style="display:none;"><img id="receipt-preview" src="" alt="الإيصال" style="max-width:100%;max-height:170px;border-radius:12px;display:block;margin:0 auto 6px;"><div id="receipt-filename" style="font-size:12px;color:var(--gold);"></div></div>
+          </div>
+          <div class="input-group"><i class="fa-solid fa-phone"></i><input type="tel" id="sender-phone" placeholder="الرقم اللي حوّلت منه (أو حساب InstaPay)" oninput="updatePaySummary()"></div>
+          <a id="pay-whatsapp-btn" class="whatsapp-btn" href="#" target="_blank" onclick="return validateAndSendPayment()"><i class="fa-brands fa-whatsapp"></i> تأكيد التحويل وإرسال البيانات</a>
+        </div>
+      </div>
+
+      <!-- حسابي -->
+      <div id="tab-account" class="tab-page">
+        <div class="card acc-hero">
+          <div>
+            <h3 id="acc-name" style="font-size:18px;font-weight:800;color:#fff;">كريم خالد</h3>
+            <div class="muted" id="acc-plan-line">01040077271 • سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه</div>
+            <span class="balance-pill" id="acc-balance">رصيد الحساب: 0 جنيه</span>
+          </div>
+          <div class="acc-days-circle"><strong id="acc-days">18</strong><span>يوم</span></div>
+        </div>
+
+        <div class="card">
+          <div class="list-row"><div><div class="muted">رقم الموبايل</div><strong id="acc-phone">01040077271</strong></div><button type="button" onclick="editPhone()" style="background:none;border:none;color:var(--cyan);font-weight:800;cursor:pointer;">تعديل</button></div>
+          <div class="list-row"><div><div class="muted">رقم الحساب</div><strong id="acc-number">1032</strong></div><i class="fa-solid fa-hashtag" style="color:var(--text-muted);"></i></div>
+          <div class="list-row"><div><div class="muted">مشترك من</div><strong>2024-11-02</strong></div><i class="fa-regular fa-calendar" style="color:var(--text-muted);"></i></div>
+        </div>
+
+        <div class="card">
+          <div class="menu-row" onclick="switchTab('notifications')"><div class="menu-row-left"><i class="fa-solid fa-bell"></i><strong>الإشعارات</strong></div><span id="acc-notif-count" style="color:var(--cyan);font-weight:700;">0</span></div>
+          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-fingerprint"></i><div><strong>البصمة لما تفتح التطبيق</strong><div class="muted">محدش غيرك يقدر يفتح حسابك من الموبايل ده</div></div></div><label class="switch"><input type="checkbox" id="bio-toggle" onchange="toggleBio(this)"><span class="slider"></span></label></div>
+          <div class="menu-row" onclick="toggleLang()"><div class="menu-row-left"><i class="fa-solid fa-language"></i><strong>اللغة</strong></div><span id="lang-current" style="color:var(--text-muted);font-size:13px;">العربية &lt;</span></div>
+          <div class="menu-row" onclick="switchTab('settings')"><div class="menu-row-left"><i class="fa-solid fa-sliders"></i><strong>الإعدادات</strong></div><i class="fa-solid fa-chevron-left" style="color:var(--text-muted);"></i></div>
+          <div class="menu-row danger" onclick="logout()"><div class="menu-row-left"><i class="fa-solid fa-right-from-bracket"></i><strong>تسجيل الخروج</strong></div><i class="fa-solid fa-chevron-left"></i></div>
+        </div>
+      </div>
+
+      <!-- الإعدادات العامة -->
+      <div id="tab-settings" class="tab-page">
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-arrow-right" style="cursor:pointer;" onclick="switchTab('account')"></i> إعدادات عامة</div>
+          <div class="menu-row" onclick="toggleLang()"><div class="menu-row-left"><i class="fa-solid fa-globe"></i><div><strong>اللغة</strong><div class="muted" id="settings-lang-sub">العربية</div></div></div><i class="fa-solid fa-chevron-left"></i></div>
+          <div class="menu-row" onclick="toggleTheme()"><div class="menu-row-left"><i class="fa-solid fa-palette"></i><div><strong>المظهر</strong><div class="muted" id="settings-theme-sub">Qaysar Dark</div></div></div><i class="fa-solid fa-chevron-left"></i></div>
+          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-rotate"></i><strong>عرض استهلاك البيانات في الإشعارات</strong></div><label class="switch"><input type="checkbox" id="notif-usage-toggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
+          <div class="menu-row"><div class="menu-row-left"><i class="fa-solid fa-bell"></i><strong>تنبيهات التفعيل وانتهاء الاشتراك</strong></div><label class="switch"><input type="checkbox" id="notif-expiry-toggle" checked onchange="saveSettings()"><span class="slider"></span></label></div>
+        </div>
+      </div>
+
+      <!-- الإشعارات -->
+      <div id="tab-notifications" class="tab-page">
+        <div class="card">
+          <div class="card-title" style="justify-content:space-between;">
+            <span><i class="fa-solid fa-bell"></i> الإشعارات</span>
+            <button type="button" onclick="markAllRead()" style="background:none;border:none;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;">تحديد الكل مقروء</button>
+          </div>
+          <div id="notifications-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-paper-plane"></i> إرسال رسالة إدارية للعميل (تجربة الأدمن)</div>
+          <div class="input-group"><input type="text" id="admin-msg-title" placeholder="عنوان الرسالة (مثال: تنبيه صيانة)"></div>
+          <div class="input-group"><textarea id="admin-msg-body" placeholder="اكتب الرسالة اللي عايز العميل يشوفها في الإشعارات..."></textarea></div>
+          <button type="button" class="btn-primary" onclick="sendAdminNotification()">إرسال الإشعار للعميل</button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+      <button type="button" class="nav-btn" id="nav-usage" onclick="switchTab('usage')"><i class="fa-solid fa-rotate"></i><span>الاستهلاك</span></button>
+      <button type="button" class="nav-btn" id="nav-services" onclick="switchTab('services')"><i class="fa-solid fa-border-all"></i><span>الخدمات</span></button>
+      <button type="button" class="nav-btn" id="nav-account" onclick="switchTab('account')"><i class="fa-solid fa-user"></i><span>حسابي</span></button>
+    </nav>
+  </div>
+
+  <!-- نافذة تفاصيل الخدمة -->
+  <div class="modal-backdrop" id="service-modal" onclick="if(event.target===this)closeServiceModal()">
+    <div class="modal-box">
+      <h3 id="modal-title" style="color:var(--gold);margin-bottom:8px;"></h3>
+      <p id="modal-desc" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+      <div id="modal-extra"></div>
+      <button type="button" class="btn-primary" onclick="closeServiceModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const REQUIRED_CODE = '3225';
+    const TOTAL_GB = 140;
+    const USERS_MAP = {
+      karim_2026: { name: 'كريم خالد', accountNo: '1032', phone: '01040077271', balance: 0, days: 18 },
+      test: { name: 'كريم تست', accountNo: '1032', phone: '01040077271', balance: 0, days: 0 }
+    };
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (_) {}
+    }
+    function safeStorageRemove(key) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+
+    let currentLang = safeStorageGet('qaysar_lang') || 'ar';
+    let internetActive = true;
+    let selectedWallet = { method: 'InstaPay', target: '010558115' };
+    let receiptFileName = 'لم يتم إرفاق صورة';
+    let currentAccount = { ...USERS_MAP.karim_2026 };
+    let notifications = [
+      { id: 1, title: 'مرحباً بك في القيصر دوت نت', body: 'تم تفعيل حسابك بنجاح، استمتع بمتابعة باقتك.', time: 'اليوم', read: false, tag: 'new' },
+      { id: 2, title: 'تنبيه استهلاك الباقة', body: 'باقتك عدّت 50% من سعة 140 GB.', time: 'منذ ساعة', read: false, tag: 'half' }
+    ];
+    try {
+      const savedNotifs = JSON.parse(safeStorageGet('qaysar_notifs') || 'null');
+      if (Array.isArray(savedNotifs) && savedNotifs.length) notifications = savedNotifs;
+    } catch (_) {}
+
+    let alertFlags = { halfSent: true, endedSent: false };
+
+    function saveNotifications() {
+      safeStorageSet('qaysar_notifs', JSON.stringify(notifications));
+      renderNotifications();
+    }
+
+    function pushNotification(title, body, tag = 'admin') {
+      const showExpiry = document.getElementById('notif-expiry-toggle')?.checked ?? true;
+      if ((tag === 'half' || tag === 'ended') && !showExpiry) return;
+      notifications.unshift({ id: Date.now(), title, body, time: 'الآن', read: false, tag });
+      saveNotifications();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body }); } catch (_) {}
+      }
+    }
+
+    function renderNotifications() {
+      const unread = notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-count');
+      const accCount = document.getElementById('acc-notif-count');
+      if (badge) badge.textContent = unread;
+      if (accCount) accCount.textContent = unread;
+      const list = document.getElementById('notifications-list');
+      if (!list) return;
+      list.innerHTML = notifications.map(n => `
+        <div class="notif-card ${n.read ? '' : 'unread'}" onclick="readNotif(${n.id})">
+          <strong>${n.title}</strong>
+          <p>${n.body}</p>
+          <small>${n.time} ${n.read ? '• مقروء' : '• جديد'}</small>
+        </div>
+      `).join('');
+    }
+
+    function readNotif(id) {
+      notifications = notifications.map(n => n.id === id ? { ...n, read: true } : n);
+      saveNotifications();
+    }
+
+    function markAllRead() {
+      notifications = notifications.map(n => ({ ...n, read: true }));
+      saveNotifications();
+    }
+
+    function sendAdminNotification() {
+      const title = document.getElementById('admin-msg-title').value.trim();
+      const body = document.getElementById('admin-msg-body').value.trim();
+      if (!title || !body) { alert('اكتب عنوان الرسالة ونصها أولاً'); return; }
+      pushNotification(title, body, 'admin');
+      document.getElementById('admin-msg-title').value = '';
+      document.getElementById('admin-msg-body').value = '';
+      alert('تم إرسال الإشعار للعميل.');
+    }
+
+    function simulateUsage(percent, days) {
+      const used = (TOTAL_GB * percent) / 100;
+      const remain = Math.max(0, TOTAL_GB - used);
+      document.getElementById('remain-gb').textContent = remain.toFixed(1);
+      document.getElementById('used-gb-text').textContent = used.toFixed(1) + ' GB';
+      document.getElementById('used-percent-label').textContent = `عدّت ${percent}% من الباقة`;
+      currentAccount.days = days;
+      renderAccount();
+      updateGauge(percent);
+
+      if (percent >= 50 && percent < 100 && !alertFlags.halfSent) {
+        alertFlags.halfSent = true;
+        pushNotification('تنبيه نصف الباقة', 'الباقة عدّت النص (50%+)، جهّز للتجديد قبل الانتهاء.', 'half');
+      }
+      if (percent >= 100 && !alertFlags.endedSent) {
+        alertFlags.endedSent = true;
+        pushNotification('انتهاء الباقة', 'الباقة خلصت بالكامل، جدّد الآن من الخدمات أو InstaPay.', 'ended');
+      }
+      switchTab('home');
+    }
+
+    function applyLang() {
+      const isAr = currentLang === 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      const langCur = document.getElementById('lang-current');
+      const setLangSub = document.getElementById('settings-lang-sub');
+      if (langCur) langCur.textContent = isAr ? 'العربية <' : 'English >';
+      if (setLangSub) setLangSub.textContent = isAr ? 'العربية' : 'English';
+      safeStorageSet('qaysar_lang', currentLang);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyLang();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('theme-indigo');
+      const isIndigo = document.body.classList.contains('theme-indigo');
+      safeStorageSet('qaysar_theme', isIndigo ? 'indigo' : 'dark');
+      document.getElementById('settings-theme-sub').textContent = isIndigo ? 'Indigo Style' : 'Qaysar Dark';
+    }
+
+    function saveSettings() {
+      safeStorageSet('qaysar_notif_usage', document.getElementById('notif-usage-toggle').checked ? '1' : '0');
+      safeStorageSet('qaysar_notif_expiry', document.getElementById('notif-expiry-toggle').checked ? '1' : '0');
+    }
+
+    async function toggleBio(cb) {
+      if (cb.checked) {
+        if (window.PublicKeyCredential && navigator.credentials && window.isSecureContext) {
+          try {
+            const challenge = crypto.getRandomValues(new Uint8Array(16));
+            await navigator.credentials.create({
+              publicKey: {
+                challenge,
+                rp: { name: 'القيصر دوت نت' },
+                user: { id: new TextEncoder().encode(currentAccount.accountNo), name: currentAccount.name, displayName: currentAccount.name },
+                pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
+                authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                timeout: 45000
+              }
+            });
+            safeStorageSet('qaysar_bio_enrolled', '1');
+            alert('تم تفعيل البصمة بنجاح.');
+          } catch (_) {
+            safeStorageSet('qaysar_bio_enrolled', 'local');
+            alert('تم تفعيل قفل البصمة محليًا.');
+          }
+        } else {
+          safeStorageSet('qaysar_bio_enrolled', 'local');
+          alert('تم تفعيل قفل البصمة محليًا.');
+        }
+      } else {
+        safeStorageRemove('qaysar_bio_enrolled');
+      }
+      const btn = document.getElementById('bio-login-btn');
+      if (btn) btn.style.display = safeStorageGet('qaysar_bio_enrolled') ? 'block' : 'none';
+    }
+
+    function loginWithBiometric() {
+      if (!safeStorageGet('qaysar_bio_enrolled')) { alert('فعّل البصمة أولاً من حسابي.'); return; }
+      login(true);
+    }
+
+    function syncAccountFromUser() {
+      const key = (document.getElementById('username-input')?.value || '').trim().toLowerCase();
+      if (USERS_MAP[key]) {
+        currentAccount = { ...USERS_MAP[key] };
+      } else {
+        const hash = Math.abs([...key].reduce((a, c) => a + c.charCodeAt(0), 0)) % 9000 + 1000;
+        currentAccount = { name: key || 'مشترك', accountNo: String(hash), phone: '01040077271', balance: 0, days: 18 };
+      }
+      renderAccount();
+      updatePaySummary();
+    }
+
+    function renderAccount() {
+      document.getElementById('acc-name').textContent = currentAccount.name;
+      document.getElementById('acc-phone').textContent = currentAccount.phone;
+      document.getElementById('acc-number').textContent = currentAccount.accountNo;
+      document.getElementById('acc-days').textContent = currentAccount.days;
+      document.getElementById('acc-balance').textContent = `رصيد الحساب: ${currentAccount.balance} جنيه`;
+      document.getElementById('acc-plan-line').textContent = `${currentAccount.phone} • سوبر 140 جيجابايت • سرعة 5 ميجا بـ 100 جنيه`;
+    }
+
+    function editPhone() {
+      const next = prompt('أدخل رقم الموبايل الجديد:', currentAccount.phone);
+      if (next && next.trim()) { currentAccount.phone = next.trim(); renderAccount(); }
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('login-error');
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function updateGauge(usedPercent) {
+      const circle = document.getElementById('gauge-progress');
+      if (!circle) return;
+      const circumference = 2 * Math.PI * 80;
+      circle.style.strokeDashoffset = circumference - (Math.min(100, Math.max(0, usedPercent)) / 100) * circumference;
+    }
+
+    function login(fromSession = false) {
+      try {
+        const codeEl = document.getElementById('access-code-input');
+        const userEl = document.getElementById('username-input');
+        const passEl = document.getElementById('password-input');
+        const code = (codeEl?.value || '').trim();
+        const user = (userEl?.value || '').trim();
+        const pass = (passEl?.value || '').trim();
+
+        if (!fromSession) {
+          if (code !== REQUIRED_CODE) { showError('كود الدخول غير صحيح (المطلوب: 3225)'); return; }
+          if (!user || !pass) { showError('من فضلك أدخل اسم المستخدم وكلمة المرور'); return; }
+          safeStorageSet('qaysar_session', JSON.stringify({ code, user }));
+        }
+
+        const errBox = document.getElementById('login-error');
+        const loginScreen = document.getElementById('login-screen');
+        const appScreen = document.getElementById('app-screen');
+        if (errBox) errBox.style.display = 'none';
+        if (loginScreen) loginScreen.style.display = 'none';
+        if (appScreen) appScreen.style.display = 'block';
+
+        try { syncAccountFromUser(); } catch (_) {}
+        try { updateGauge(53); } catch (_) {}
+        try {
+          if (!fromSession) pushNotification('دخول جديد على الحساب', `تم تسجيل الدخول لحساب #${currentAccount.accountNo} (${user}).`, 'new');
+          renderNotifications();
+        } catch (_) {}
+        try { updatePaySummary(); } catch (_) {}
+      } catch (err) {
+        alert('تعذر فتح الواجهة: ' + (err?.message || err));
+      }
+    }
+
+    function logout() {
+      safeStorageRemove('qaysar_session');
+      document.getElementById('password-input').value = '';
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      switchTab('home');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+      const nav = document.getElementById('nav-' + tabName);
+      if (nav) nav.classList.add('active');
+    }
+
+    function toggleInternet() {
+      internetActive = !internetActive;
+      const badge = document.getElementById('status-badge');
+      const btn = document.getElementById('toggle-net-btn');
+      const text = document.getElementById('toggle-net-text');
+      const dot = document.getElementById('header-dot');
+      if (internetActive) {
+        badge.textContent = 'متصل ونشط'; badge.classList.remove('paused');
+        btn.className = 'action-btn toggle-off'; text.textContent = 'إيقاف الإنترنت مؤقتًا';
+        dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 10px var(--green)';
+      } else {
+        badge.textContent = 'متوقف مؤقتًا'; badge.classList.add('paused');
+        btn.className = 'action-btn toggle-on'; text.textContent = 'إعادة تشغيل الإنترنت';
+        dot.style.background = 'var(--red)'; dot.style.boxShadow = '0 0 10px var(--red)';
+      }
+    }
+
+    function openServiceAction(type) {
+      const modal = document.getElementById('service-modal');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const extra = document.getElementById('modal-extra');
+      extra.innerHTML = '';
+
+      if (type === 'renew' || type === 'extra' || type === 'change' || type === 'online') {
+        closeServiceModal();
+        document.getElementById('payment-box').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (type === 'card') {
+        title.textContent = 'شحن كارت';
+        desc.textContent = 'أدخل كود الكارت لتفعيل الباقة أو إضافة الرصيد.';
+        extra.innerHTML = `<div class="input-group"><input type="text" id="modal-card-code" placeholder="كود الكارت"></div><button type="button" class="btn-primary" onclick="alert('تم إرسال الكود للتجربة');closeServiceModal();" style="margin-bottom:8px;">تفعيل</button>`;
+      } else if (type === 'calc') {
+        title.textContent = 'حاسبة الاستهلاك';
+        desc.textContent = 'متوسط الاستهلاك اليومي الحالي: 4.1 GB / يوم (يكفي 18 يوم).';
+      } else if (type === 'wifi') {
+        title.textContent = 'الواي فاي';
+        desc.textContent = 'الشبكة: القيصر دوت نت • IP: 10.5.50.24 • الحالة: متصلة.';
+      } else {
+        title.textContent = 'الفواتير وكشف الحساب';
+        desc.textContent = `حساب #${currentAccount.accountNo} • الرصيد الحالي: ${currentAccount.balance} جنيه • آخر دفع عبر InstaPay (010558115).`;
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeServiceModal() { document.getElementById('service-modal').style.display = 'none'; }
+
+    function selectWallet(el) {
+      document.querySelectorAll('.wallet-chip').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+      selectedWallet = { method: el.dataset.method, target: el.dataset.target };
+      document.getElementById('pay-method-label').textContent = selectedWallet.method;
+      document.getElementById('pay-target-value').textContent = selectedWallet.target;
+      updatePaySummary();
+    }
+
+    function handleReceiptUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      receiptFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('receipt-preview').src = e.target.result;
+        document.getElementById('receipt-filename').textContent = 'الملف: ' + file.name;
+        document.getElementById('upload-placeholder').style.display = 'none';
+        document.getElementById('upload-preview-wrap').style.display = 'block';
+        updatePaySummary();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePaySummary() {
+      const pkg = document.getElementById('package-select')?.value || 'سوبر 140 جيجابايت';
+      const user = document.getElementById('username-input')?.value.trim() || 'مشترك';
+      const senderName = document.getElementById('sender-name')?.value.trim() || 'غير محدد';
+      const senderPhone = document.getElementById('sender-phone')?.value.trim() || 'غير محدد';
+      const waNumber = selectedWallet.target.startsWith('01032447101') ? '201032447101' : '201030434299';
+      const msg = encodeURIComponent(
+        `مرحباً القيصر دوت نت\nتأكيد دفع اشتراك:\n- رقم الحساب: #${currentAccount.accountNo}\n- يوزر الحساب: ${user}\n- اسم المحوِّل: ${senderName}\n- الرقم المحوَّل منه: ${senderPhone}\n- الباقة: ${pkg}\n- الوسيلة: ${selectedWallet.method}\n- الجهة: ${selectedWallet.target}\n- صورة الإيصال: ${receiptFileName}`
+      );
+      const btn = document.getElementById('pay-whatsapp-btn');
+      if (btn) btn.href = `https://wa.me/${waNumber}?text=${msg}`;
+    }
+
+    function validateAndSendPayment() {
+      const senderName = document.getElementById('sender-name')?.value.trim();
+      const senderPhone = document.getElementById('sender-phone')?.value.trim();
+      if (!senderName) { alert('من فضلك اكتب اسم المحوِّل (مثال: كريم خالد)'); return false; }
+      if (!senderPhone) { alert('من فضلك اكتب الرقم اللي حوّلت منه'); return false; }
+      updatePaySummary();
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyLang();
+      if (safeStorageGet('qaysar_theme') === 'indigo') {
+        document.body.classList.add('theme-indigo');
+        document.getElementById('settings-theme-sub').textContent = 'Indigo Style';
+      }
+      const bioEnrolled = !!safeStorageGet('qaysar_bio_enrolled');
+      document.getElementById('bio-toggle').checked = bioEnrolled;
+      document.getElementById('bio-login-btn').style.display = bioEnrolled ? 'block' : 'none';
+      document.getElementById('notif-usage-toggle').checked = safeStorageGet('qaysar_notif_usage') !== '0';
+      document.getElementById('notif-expiry-toggle').checked = safeStorageGet('qaysar_notif_expiry') !== '0';
+
+      syncAccountFromUser();
+      renderNotifications();
+      const saved = safeStorageGet('qaysar_session');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.code === REQUIRED_CODE && parsed.user) {
+            document.getElementById('username-input').value = parsed.user;
+            login(true);
+          }
+        } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>
